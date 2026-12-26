@@ -1,5 +1,36 @@
 # Findings
 
+**Question:** can published label-free methods measure how much login traffic is an attack, or do they mistake ordinary differences between users for one?
+
+**Answer:** from success and failure counts alone, no method can tell the two apart, at least while requests arrive independently. The 2019 method (HS19) is accurate when its assumption holds, that some group is as failure-prone as everyone else and free of attack. Grouping by account breaks that assumption, because the lowest group fills up with careful users.
+
+## Summary
+
+| | Prediction | Result | Evidence |
+|---|---|---|---|
+| H1 | HS19 with account groups reports an attack when there is none | Supported on both simulators: 5.6% on the first, whose users log in too often, and 2.3% on the second, better calibrated one | Stages 1 and 2 |
+| H2 | More users do not fix it | Supported: 2.0% at 3 million accounts | Stages 1 and 2 |
+| H3 | Shuffling failures between users removes it | Supported on both simulators (0.3% each). So it comes from lasting differences, which public data suggests are real | Stages 1, 2 and 4 |
+| H4 | IP and browser groups suffer less | Mixed: browsers yes, with devices apart; IP ranges not reliably | Stage 2 |
+| H5 | Counts alone cannot separate the two | Proved, for requests that arrive independently | Stage 3 |
+
+Three results went against us:
+- **HS19 has a real strength.** With browser groups it was the best published method for attacks already under way, where alarms that learn from the past fail.
+- **Our repair failed the test we set for it**, and looks weak on public data.
+- **Simple alarms beat elaborate ones** for new attacks, which was not what we set out to study.
+
+## What this study does not establish
+
+- **That any real site is getting false reports.** The false attack is shown in simulation and in theory. On real traffic nobody knows the true answer.
+- **The size of the effect on a real site.** It depends on how much users differ and for how long. Our figures for the first come from two universities, and for the second from one synthesized dataset.
+- **That the authors of HS19 are wrong.** They state that they need an attack-free group whose failure rate matches the rest. We test what happens when that does not hold.
+- **That no method can work.** The proof covers counts only. Order, timing and device information are outside it.
+- **That nobody has shown this before.** We found no published test of HS19 against known truth, but Google Scholar was not checked and Herley's 2023 follow-up has not been read.
+
+The rest of this file gives each stage's results as they were written, newest first.
+
+---
+
 ## Stage 4, 26 December 2026
 
 ### 1. A repair helps, but fails the rule we set for it
@@ -93,7 +124,7 @@ Four separate 28-day periods. **The true amount of attack traffic is unknown.**
 | Site | True ratio | HS19 reports | Told apart from the first site |
 |---|---|---|---|
 | No attack, users differ | 0% | 4.2% | |
-| Some attack, users differ less | 3.6% | 4.2% | 6% of pairs, about what chance gives (5%) |
+| Some attack, users differ less | 3.5% | 4.2% | 6% of pairs, about what chance gives (5%) |
 | More attack, users identical | 6.7% | 4.2% | 6% of pairs |
 | Control: no attack, 5% more failures | 0% | 4.5% | 100% of pairs |
 

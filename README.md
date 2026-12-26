@@ -1,6 +1,8 @@
 # phantom-logins
 
-Can you measure how much login traffic is an attack, without knowing which logins are attacks? Or do you end up counting forgetful users as attackers?
+**Can you measure how much login traffic is an attack without knowing which logins are attacks? Or do you end up counting forgetful users as attackers?**
+
+![Left: the 2019 method reports a 2.3% attack when there is none. Right: three simulated sites with true attack ratios of 0%, 3.5% and 6.7% all get the same report, 4.2%.](figures/main.png)
 
 This project tests published methods that claim to do it, mainly Herley and Schechter (NDSS 2019), called HS19 below. Real sites never know the true answer, so I simulate login sites where it is known, run each method without showing it the answer, and compare.
 
@@ -8,24 +10,27 @@ This project tests published methods that claim to do it, mainly Herley and Sche
 
 HS19 splits traffic into groups, takes the group with the lowest failure rate as attack-free, and counts extra failures elsewhere as attacks. If some people are simply more careful than others, they end up in that lowest group and everyone else looks attacked.
 
-## Results so far
+## What I found
 
-**It reports attacks that are not there.** Grouping by account, with realistic users:
+1. **It reports attacks that are not there.** Grouping by account, with realistic users:
 
-| True attack ratio | 0% | 1% | 5% | 10% | 25% |
-|---|---|---|---|---|---|
-| Reported | 2.3% | 2.3% | 4.6% | 8.0% | 18.4% |
+   | True attack ratio | 0% | 1% | 5% | 10% | 25% |
+   |---|---|---|---|---|---|
+   | Reported | 2.3% | 2.3% | 4.6% | 8.0% | 18.4% |
 
-(Attack requests per legitimate request. Second simulator, 300,000 accounts, average of 20 simulated sites.)
+   Attack requests per legitimate request, 300,000 accounts, average of 20 simulated sites. A bigger site does not fix it: still 2.0% at 3 million accounts.
 
-- A bigger site does not fix it: still 2.0% at 3 million accounts.
-- Grouping by browser, with phones and computers kept apart, mostly avoids it (0.7%). It misses attackers who copy real users' browsers.
-- **Success and failure counts alone cannot settle the question.** For a site with no attack, you can build one under attack with exactly the same distribution of counts. The proof is in [`twins.py`](src/phantom_logins/sim/twins.py), and assumes requests arrive independently.
-- For spotting a new attack, comparing a site with its own past worked best. For an attack that was already going on, HS19 with browser groups worked best.
+2. **Counts alone cannot settle it.** For a site with no attack, you can build one under attack whose success and failure counts have exactly the same distribution. The proof is in [`twins.py`](src/phantom_logins/sim/twins.py), and assumes requests arrive independently.
 
-- Counting only failures that no success follows, from the same person and device, cuts the false attack to 0.9%. It failed the test I set for it in advance, and looks weaker on public data.
+3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.7%). It misses attackers who copy real users' browsers.
 
-All results, including the ones that went against me: [notes/findings.md](notes/findings.md).
+4. **HS19 is still useful.** For an attack that was already going on, HS19 with browser groups worked best of the published methods. For a new attack, simply comparing a site with its own past did better.
+
+5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cuts the false attack to 0.9%. It failed the test I set for it in advance, and looks weak on public data.
+
+6. **Differences between users seem to last.** The false attack depends on this. In a public dataset of 31 million logins, about 80% of the difference seen at one month is still there at nine.
+
+Every result, including the ones that went against me: [notes/findings.md](notes/findings.md).
 
 ## Limits
 
@@ -41,7 +46,12 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.14.
 ```bash
 uv sync
 uv run pytest
-uv run python experiments/s2_groupings.py
+```
+
+To rerun every simulation and check the numbers against the saved ones (about 15 minutes, several GB of memory):
+
+```bash
+./scripts/reproduce.sh
 ```
 
 Each script writes its numbers to `results/`, along with the command, seeds, versions and commit used. Everything runs offline and no login traffic is sent anywhere.
@@ -63,7 +73,8 @@ Times are from an Apple M4 Pro. The largest runs need several GB of memory.
 src/phantom_logins/sim/       simulated sites, where the truth is known
 src/phantom_logins/methods/   methods under test, which only see counts
 src/phantom_logins/score/     theory and scoring
-experiments/                  one script per experiment
+experiments/                  one script per experiment, plus the figure
+scripts/                      rerun everything and compare
 results/                      every number quoted in the notes
 notes/                        plan, method details, related work, findings
 pilot/                        first rough version, kept unchanged
@@ -71,7 +82,7 @@ pilot/                        first rough version, kept unchanged
 
 ## Status
 
-Stages 1 to 4 are done. Still to come: the final write-up and figure.
+The planned experiments are finished. Before publishing, Herley's 2023 follow-up paper still has to be read.
 
 ## Main sources
 
