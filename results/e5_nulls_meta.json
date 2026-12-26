@@ -1,0 +1,15 @@
+{
+  "command": "uv run python experiments/e5_nulls.py",
+  "commit": "95abf6f30cbf0b3bbca867c678f9c9f06d275eb8",
+  "uncommitted_code": false,
+  "seeds": [
+    0,
+    19
+  ],
+  "seconds": 2.3,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}
