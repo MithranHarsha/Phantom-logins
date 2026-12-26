@@ -1,0 +1,15 @@
+{
+  "command": "uv run python experiments/s2_persistence.py",
+  "commit": "97e1c662f393d25c7d6e06739655d34f51022fd9",
+  "uncommitted_code": false,
+  "seeds": [
+    0,
+    19
+  ],
+  "seconds": 5.2,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}

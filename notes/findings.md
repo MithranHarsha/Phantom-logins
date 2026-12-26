@@ -1,6 +1,106 @@
 # Findings
 
+## Stage 2, 26 December 2026
+
+Simulator B (behaviour-based), IP and browser groups, and how long user differences last. Defaults for B: 300,000 accounts, 0.28 requests a day, 28 days of ranking, 7 of estimation, 20 sites per row. Every "no attack" figure should be read against a noise floor of about 0.3% on A and 0.6% on B, which is what remains when nothing about users lasts.
+
+### 1. Our code still passes the key check
+On B, people with identical habits at busy volume: a true 25% is reported as 25.3%, and 50% as 50.4%. (`s2_recovery_b_summary.csv`)
+
+### 2. The invented attack appears on both simulators, but is smaller on B
+
+| No attack | Reported |
+|---|---|
+| A, as in Stage 1 (2 logins a day, 7-day ranking) | 5.6% |
+| A, corrected to 0.28 a day, 7 / 28 / 90-day ranking | 2.1% / 4.3% / 6.7% |
+| **B, calibrated** | **2.3%** |
+| B, 2 logins a day | 2.2% |
+
+**Stage 1 overstated the likely size.** It gave every user 2 logins a day, from a misread figure, and a spread that may include chance. B's 2.3% is the better guide, though it also rests on assumptions.
+(`s2_recovery_a_sparse_summary.csv`, `s2_recovery_b_summary.csv`)
+
+### 3. On B it overstates small attacks and understates large ones
+
+| True ratio | 0% | 1% | 5% | 10% | 25% | 50% |
+|---|---|---|---|---|---|---|
+| Reported, B calibrated | 2.3% | 2.3% | 4.6% | 8.0% | 18.4% | 50.5% |
+
+A site with no attack and one at 1% look the same. The paper says its estimates always err low. Here that fails when attacks are small. (`s2_recovery_b_summary.csv`)
+
+### 4. A bigger site does not fix it
+With account groups on B: 2.3% at 300,000 accounts, 2.1% at 1 million and 2.0% at 3 million (5 sites at the largest size). (`s2_scale_summary.csv`, `s2_scale_largest_summary.csv`)
+
+### 5. The grouping matters a great deal
+
+| Reported ratio | A, no attack | B, no attack | B, true 25%, attacker leaves clean groups | B, true 25%, attacker copies real users |
+|---|---|---|---|---|
+| Accounts | 5.5% | 2.3% | 18.4% | 18.3% |
+| IP ranges | 2.6% | 1.6% | 26.8% | 9.4% |
+| Browsers | 0.4% | 2.2% | 27.8% | 6.2% |
+| **Browsers, phones and computers apart** | **0.3%** | **0.7%** | **25.9%** | **1.1%** |
+
+- **Browsers with devices apart is the safest.** It follows the paper's own advice, and its invented attack shrinks to 0.3% at 3 million accounts.
+- **That is partly built in.** In both simulators, browser version has nothing to do with how often someone fails, beyond the device. Real browsers may differ.
+- **It misses attackers who spread across browsers as real users do.** The paper says it needs a group with little or no attack, so this is a known limit.
+- **IP ranges are not safe in general.** When password-manager users share office networks, IP groups invent 4.9%, more than accounts do.
+
+(`s2_groupings_summary.csv`)
+
+### 6. Several things cause it, not only typing skill
+Reported on B with no attack:
+
+| People | Reported |
+|---|---|
+| Calibrated | 2.3% |
+| Fewer saved passwords | 2.4% |
+| No saved passwords | 3.2% |
+| Everyone types equally well | 1.5% |
+| Identical habits, some log in more often than others | 2.1% |
+| Identical habits, equal activity | 1.3% |
+| The same, measured 30 days after ranking | 0.5% |
+
+Rare users forget more often per login, so uneven use alone is enough. Short spells of trouble, such as an app retrying an old password, add to it but fade. The overall failure rate also varies from 4% to 7% across the first five rows, so compare them loosely. (`s2_causes_summary.csv`, `s2_temporary_summary.csv`)
+
+### 7. Differences need only last partly
+On A, the invented attack is proportional to the share of users who keep their failure rate: 5.5% if all do, 2.8% if half do, 1.5% if a quarter do. On B, leaving 30 to 180 days between ranking and measuring lowers it from 2.3% to 1.8%, but B assumes typing skill never changes. (`s2_persistence_a_summary.csv`, `s2_persistence_b_summary.csv`)
+
+**We found no published figure for how long real differences last.** Gossamer reports that 33% of users at one university had no failures in about seven months. That fits lasting differences, but it also fits many people hardly logging in, so it does not settle the question.
+
+## Hypotheses after Stage 2
+
+| | Status |
+|---|---|
+| H1: reports an attack when there is none, with account groups | Supported on both simulators (5.6% and 2.3%, threshold 1%) |
+| H2: more data does not fix it | Supported on both |
+| H3: shuffling failures removes it | Supported on both (0.3% each) |
+| H4: IP and browser groups fail less than accounts | **Mixed.** True for browsers with devices apart. IP groups can be worse |
+| H5 | Not tested yet |
+
+## Go or no-go
+
+The plan's table, compared with the results:
+
+| Outcome in the plan | Did it happen? |
+|---|---|
+| On both simulators, and does not shrink with scale: continue | **Yes, for account groups** |
+| Only with account groups: continue, claim limited to them | Partly. IP groups are affected too; browsers with devices apart are not |
+| Vanishes at large scale: reframe | No |
+| On only one simulator: stop | No |
+
+**Recommendation: go, with a narrower claim.** Say that the account grouping suggested in the paper, and sometimes IP grouping, invents a small attack, and that browser groups with devices apart avoid it when browser choice is unrelated to failures.
+
+Decided by: *pending*
+
+## What Stage 2 does not establish
+- **That this happens on real sites.** Both simulators are ours, and both assume some lasting differences.
+- **The size.** B misses two held-back figures: 48% of its users never fail, against 33% published, and active users make 1.3 requests a day, against 2.0.
+- **That browser grouping is safe in practice.** Its independence is assumed here.
+
+---
+
 ## Stage 1, 26 December 2026
+
+> **Correction from Stage 2:** the 2 logins a day used here was misread from the source. The real average over all users is about 0.28. The direction of these results holds, but their size is probably too large.
 
 One simulator (A), one method (HS19 with account groups). Unless stated: 300,000 accounts, 2 logins a day each, 80% of accounts targeted, accounts ranked over 7 days and measured on the next day, 20 simulated sites per row. "Ratio" is attack requests per legitimate request. "Realistic" users have failure rates spread like those published by Hastings et al. (2024). "Identical" users all fail 8% of the time.
 

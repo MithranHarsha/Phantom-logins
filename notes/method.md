@@ -113,6 +113,9 @@ Any change made after seeing results goes here, with its date and reason.
 - **Devices apart.** The paper advises handling mobile and desktop separately. We estimate each, then add up the attack and legitimate requests.
 - **New experiment: persistence.** Stage 1 showed the effect needs lasting differences. We vary how long they last.
 
+**26 December 2026, after seeing the first Stage 2 results**
+- Split the "identical habits" case in `s2_causes.py` into three, and added `s2_temporary.py`, because identical people still gave 2.1%. No method or simulator setting was changed.
+
 ## Simulator B
 
 Nobody is given a failure rate. Each day, each user logs in some number of times per device, and:
