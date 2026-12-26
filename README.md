@@ -34,7 +34,7 @@ Every result, including the ones that went against me: [notes/findings.md](notes
 
 ## Limits
 
-- Everything is simulated. This says nothing certain about any real site.
+- The false attack is shown in simulation, not on a real site. On the public data nobody knows the true amount of attack traffic.
 - The results depend on differences between users lasting over time. A public dataset suggests they last at least nine months, but its values are synthesized and it covers one service.
 - The simulator misses some published figures. For example, 48% of its users never fail a login, against 33% in the real data.
 - Herley's 2023 follow-up paper has not been read yet.
