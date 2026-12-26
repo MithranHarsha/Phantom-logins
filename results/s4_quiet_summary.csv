@@ -1,0 +1,31 @@
+kind,method,largest_missed_ratio,guesses_per_day,takeovers_per_week,never_caught_in_range
+spread out,failures per address,1.0,28405.318253968257,198.8372277777778,True
+spread out,site failure rate,0.03,852.1595476190477,5.965116833333334,False
+spread out,failure rate against own past,0.005,142.02659126984128,0.994186138888889,False
+spread out,"CUSUM, published step",0.02,568.1063650793651,3.976744555555556,False
+spread out,"CUSUM, small step",0.005,142.02659126984128,0.994186138888889,False
+spread out,"HS19, accounts",0.07,1988.3722777777782,13.918605944444447,False
+spread out,"HS19, browsers",0.015,426.07977380952383,2.982558416666667,False
+spread out,PROS,0.015,426.07977380952383,2.982558416666667,False
+spread out,unresolved failures,0.002,56.810636507936515,0.3976744555555556,False
+spread out,unresolved failures against own past,0.002,56.810636507936515,0.3976744555555556,False
+look-alike,failures per address,1.0,28405.318253968257,198.8372277777778,True
+look-alike,site failure rate,0.03,852.1595476190477,5.965116833333334,False
+look-alike,failure rate against own past,0.005,142.02659126984128,0.994186138888889,False
+look-alike,"CUSUM, published step",0.02,568.1063650793651,3.976744555555556,False
+look-alike,"CUSUM, small step",0.005,142.02659126984128,0.994186138888889,False
+look-alike,"HS19, accounts",0.07,1988.3722777777782,13.918605944444447,False
+look-alike,"HS19, browsers",0.1,2840.5318253968258,19.88372277777778,False
+look-alike,PROS,1.0,28405.318253968257,198.8372277777778,True
+look-alike,unresolved failures,0.002,56.810636507936515,0.3976744555555556,False
+look-alike,unresolved failures against own past,0.002,56.810636507936515,0.3976744555555556,False
+already under way,failures per address,1.0,28405.318253968257,198.8372277777778,True
+already under way,site failure rate,0.03,852.1595476190477,5.965116833333334,False
+already under way,failure rate against own past,1.0,28405.318253968257,198.8372277777778,True
+already under way,"CUSUM, published step",1.0,28405.318253968257,198.8372277777778,True
+already under way,"CUSUM, small step",1.0,28405.318253968257,198.8372277777778,True
+already under way,"HS19, accounts",0.05,1420.2659126984129,9.94186138888889,False
+already under way,"HS19, browsers",0.015,426.07977380952383,2.982558416666667,False
+already under way,PROS,0.03,852.1595476190477,5.965116833333334,False
+already under way,unresolved failures,0.002,56.810636507936515,0.3976744555555556,False
+already under way,unresolved failures against own past,1.0,28405.318253968257,198.8372277777778,True

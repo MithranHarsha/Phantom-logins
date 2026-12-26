@@ -175,7 +175,7 @@ Gossamer's session figures are not used. Its average of 2.25 attempts per sessio
 
 **Repairs (E10).** Counts alone cannot separate careful users from an attack, so a repair needs other information. Two sources, five estimates:
 - **Own past:** the site's failure rate in an earlier 28 days replaces the lowest group's.
-- **Unresolved failures:** a failure is resolved if the same account then or earlier that day succeeds from the same device. Guessers almost never succeed. We try counting all unresolved failures as attack, HS19 on unresolved failures only, and unresolved failures against the site's own past.
+- **Unresolved failures:** a failure is resolved if the same account succeeds from the same device at any time that day. Guessers almost never succeed. We try counting all unresolved failures as attack, HS19 on unresolved failures only, and unresolved failures against the site's own past.
 
 Designed on seeds 7000 to 7005 (`s4_repair_design`), where results were seen before this was written. Tested once on seeds 9000 to 9019.
 
@@ -184,3 +184,17 @@ Designed on seeds 7000 to 7005 (`s4_repair_design`), where results were seen bef
 **Expected failures, from the design seeds:** it is always high by the rate at which real users give up. That grows when devices are not recognised or people give up more. Anything compared with the site's own past should be blind to an attack already under way.
 
 **Quiet attacker (E9).** Same daily traffic and false-alarm matching as Stage 3, sites differing (log sd 0.3), fresh test seeds 9000 to 9059. For each alarm: the largest tried attack that is caught on at most half of the sites within 7 days. Successes are assumed at 1 per 1,000 guesses.
+
+## Public data rules (E11), written 26 December 2026
+
+Written after reading the dataset's paper and looking at the first 1.5M rows (column names, totals, largest user), but before computing anything per user over time.
+
+**What synthesis kept.** The authors say they replaced each distinct value with a random stand-in and added noise to the timing, keeping the relations between values. So each user's number of successes and failures may be close to real. We check this against the login-history figures in the paper (mean 3.8, median 2, SD 9.35, maximum 5,972).
+
+**Catch-all user.** One user ID holds over a third of the first rows. If nearly all its logins fail, we treat it as "unknown username" and leave it out of account analyses.
+
+**Three nested sets of traffic:** all known users; the same without listed attack IPs; the same from Norway only, where the service's customers live. The last is the closest to legitimate traffic, but **it is not known to be attack-free**, so no result here can show that a reported attack is false.
+
+**Persistence.** The year is cut into 28-day blocks. For blocks a and b, `sum((Fa - pa Na)(Fb - pb Nb)) / sum(Na Nb)` over users estimates how much of the between-user variance in failure rate is shared by the two blocks. We plot it against the gap. If it stays level, differences last; if it falls to zero, they do not. Simulator B gets the same treatment. Uncertainty is from resampling users. Because a few users could dominate, we repeat it leaving out the 0.1% with the most failures.
+
+**Methods.** HS19 on accounts (84 days to rank, the next 28 to estimate), HS19 on browsers with devices apart, and unresolved failures (no success for that user and IP that day). HS19 accounts is also run after shuffling failures between users, which shows how much of its answer comes from lasting differences.
