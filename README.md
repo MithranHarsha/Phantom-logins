@@ -1,5 +1,7 @@
 # phantom-logins
 
+[![tests](https://github.com/MithranHarsha/Phantom-logins/actions/workflows/tests.yml/badge.svg)](https://github.com/MithranHarsha/Phantom-logins/actions/workflows/tests.yml)
+
 **Can you measure how much login traffic is an attack without knowing which logins are attacks? Or do you end up counting forgetful users as attackers?**
 
 ![Left: the 2019 method reports a 2.3% attack when there is none. Right: three simulated sites with true attack ratios of 0%, 3.5% and 6.7% all get the same report, 4.2%.](figures/main.png)
@@ -9,6 +11,8 @@ This project tests published methods that claim to do it, mainly Herley and Sche
 ## The problem
 
 HS19 splits traffic into groups, takes the group with the lowest failure rate as attack-free, and counts extra failures elsewhere as attacks. If some people are simply more careful than others, they end up in that lowest group and everyone else looks attacked.
+
+For example, take a site with no attack where half the logins come from careful people who fail 2% of the time, and half from others who fail 8%. The method takes 2% as normal, treats the rest of the failures as guesses, and reports about 3 attack requests per 100 real ones.
 
 ## What I found
 
@@ -24,7 +28,15 @@ HS19 splits traffic into groups, takes the group with the lowest failure rate as
 
 3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.7%). It misses attackers who copy real users' browsers.
 
-4. **HS19 is still useful.** For an attack that was already going on, HS19 with browser groups worked best of the published methods. For a new attack, simply comparing a site with its own past did better.
+4. **HS19 is still useful.** Used as an alarm, HS19 with browser groups was the only one of these to do well against an attack that was already going on. Alarms that learn from the past had accepted it as normal. Share of 60 simulated sites where a 2% attack was caught within a week, with about one false alarm per 20 quiet weeks:
+
+   | Alarm | New attack | Already going on |
+   |---|---|---|
+   | Running total of failures (CUSUM, small step) | 100% | 2% |
+   | Failure rate against the site's own past | 98% | 2% |
+   | HS19, browser groups | 75% | 75% |
+   | PROS (Herley 2022) | 68% | 3% |
+   | HS19, account groups | 5% | 5% |
 
 5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cuts the false attack to 0.9%. It failed the test I set for it in advance, and looks weak on public data.
 
@@ -32,12 +44,22 @@ HS19 splits traffic into groups, takes the group with the lowest failure rate as
 
 Every result, including the ones that went against me: [notes/findings.md](notes/findings.md).
 
+## In practice
+
+If you want to estimate attacks on a real login page, these results suggest:
+
+- Do not read a small reported attack as real when accounts are the groups. No attack and a 1% attack look the same.
+- Prefer browser groups, with phones and computers apart, and remember that an attacker can copy common browsers.
+- Use an alarm based on the site's own past for new attacks, and something that does not rely on the past for old ones.
+- Bring in information beyond counts, such as whether the device is known.
+
 ## Limits
 
 - The false attack is shown in simulation, not on a real site. On the public data nobody knows the true amount of attack traffic.
 - The results depend on differences between users lasting over time. A public dataset suggests they last at least nine months, but its values are synthesized and it covers one service.
 - The simulator misses some published figures. For example, 48% of its users never fail a login, against 33% in the real data.
-- Herley's 2023 follow-up paper has not been read yet.
+- Alarm results depend on how much I assumed failures vary from day to day and from site to site.
+- I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked, and Herley's 2023 follow-up paper has not been read yet.
 
 ## Run it
 
@@ -48,7 +70,7 @@ uv sync
 uv run pytest
 ```
 
-To rerun every simulation and check the numbers against the saved ones (about 15 minutes, several GB of memory):
+To rerun every simulation and check the numbers against the saved ones (about 15 minutes on an Apple M4 Pro, several GB of memory):
 
 ```bash
 ./scripts/reproduce.sh
@@ -65,14 +87,13 @@ Each script writes its numbers to `results/`, along with the command, seeds, ver
 
 The public data scripts (`rba_load.py`, then `s4_public.py` and `s4_public_checks.py`) need the [RBA dataset](https://zenodo.org/record/6782156) (1.1 GB, CC BY 4.0) saved as `data/rba/rba-dataset.zip`. It is not included here.
 
-Times are from an Apple M4 Pro. The largest runs need several GB of memory.
-
 ## Layout
 
 ```
 src/phantom_logins/sim/       simulated sites, where the truth is known
 src/phantom_logins/methods/   methods under test, which only see counts
 src/phantom_logins/score/     theory and scoring
+tests/                        checks, including that methods never see the truth
 experiments/                  one script per experiment, plus the figure
 scripts/                      rerun everything and compare
 results/                      every number quoted in the notes
@@ -82,7 +103,7 @@ pilot/                        first rough version, kept unchanged
 
 ## Status
 
-The planned experiments are finished. Before publishing, Herley's 2023 follow-up paper still has to be read.
+The planned experiments are finished.
 
 ## Licence
 
