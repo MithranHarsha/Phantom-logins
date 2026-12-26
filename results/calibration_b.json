@@ -1,0 +1,62 @@
+[
+  {
+    "quantity": "requests per user per day",
+    "simulated": 0.28310629727597175,
+    "published": 0.278,
+    "use": "fitted"
+  },
+  {
+    "quantity": "share of requests failing",
+    "simulated": 0.05105331111120718,
+    "published": 0.0501,
+    "use": "fitted"
+  },
+  {
+    "quantity": "share of requests from mobile",
+    "simulated": 0.3055499741270244,
+    "published": 0.31,
+    "use": "fitted"
+  },
+  {
+    "quantity": "mobile failure rate",
+    "simulated": 0.0373823353186589,
+    "published": 0.0402,
+    "use": "fitted"
+  },
+  {
+    "quantity": "desktop failure rate",
+    "simulated": 0.057068382238108346,
+    "published": 0.0545,
+    "use": "fitted"
+  },
+  {
+    "quantity": "users with no failures in 212 days",
+    "simulated": 0.4809369849482866,
+    "published": 0.3321,
+    "use": "held back"
+  },
+  {
+    "quantity": "mean requests per active user-day",
+    "simulated": 1.3411185423139713,
+    "published": 1.99,
+    "use": "held back"
+  },
+  {
+    "quantity": "per-user failure rate: mean",
+    "simulated": 0.060165427013062926,
+    "published": 0.08,
+    "use": "held back, other site"
+  },
+  {
+    "quantity": "per-user failure rate: best 10%",
+    "simulated": 0.0,
+    "published": 0.004,
+    "use": "held back, other site"
+  },
+  {
+    "quantity": "per-user failure rate: worst 10%",
+    "simulated": 0.18030880670987587,
+    "published": 0.2,
+    "use": "held back, other site"
+  }
+]

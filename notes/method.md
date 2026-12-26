@@ -104,3 +104,39 @@ Any change made after seeing results goes here, with its date and reason.
 - "Narrow enough" is measured against the site's observed failure rate, not the group's own. Measuring against its own rate would throw out the lowest groups simply for being low.
 - Corroboration rule: the lowest and third-lowest groups agree if their 95% intervals overlap.
 - `c_hat` is applied to all traffic in the estimation period, including accounts that could not be ranked, because the paper treats `c` as one constant for the site.
+
+**26 December 2026, Stage 2, written before HS19 was run on simulator B**
+- **Correction to calibration.** "About 2 requests a day" (Gossamer) is per user *active that day*. Averaged over all valid users it is 0.28 at university 1 (49,302 requests a day, 177,286 users). Stage 1 used 2 for everyone. Simulator B uses 0.28, and we rerun simulator A at 0.28.
+- **Sparser data needs longer periods.** Defaults for low activity are 28 days of ranking and 7 of estimation, as the paper advises for smaller sites.
+- **Browser groups.** Each browser version is its own group, with no ranking step. A category must also have enough traffic to pin down the site's overall rate, because equation 4 gives a zero-width interval to any group with no failures.
+- **IP groups.** Ranges are ranked and grouped exactly as accounts are.
+- **Devices apart.** The paper advises handling mobile and desktop separately. We estimate each, then add up the attack and legitimate requests.
+- **New experiment: persistence.** Stage 1 showed the effect needs lasting differences. We vary how long they last.
+
+## Simulator B
+
+Nobody is given a failure rate. Each day, each user logs in some number of times per device, and:
+
+- typed passwords are mistyped with a chance that differs by person and is higher on phones; people retry, and sometimes quit
+- saved passwords almost never fail
+- people who type sometimes forget, guess a few times, then reset or give up
+- after a reset they slip more for 14 days, saved copies may be out of date, and an app may keep retrying the old password for days
+
+**Set by assumption, not data:** the spread of typing skill (log sd 0.8), forgetting rate, reset rate and settling period.
+
+Tuned to university 1 in Gossamer, without running any detection method. Figures are in `results/calibration_b.json`.
+
+| Quantity | Simulated | Published | Use |
+|---|---|---|---|
+| Requests per user per day | 0.28 | 0.28 | Fitted |
+| Requests failing | 5.1% | 5.0% | Fitted |
+| Requests from mobile | 30.6% | 31.0% | Fitted |
+| Mobile failure rate | 3.7% | 4.0% | Fitted |
+| Desktop failure rate | 5.7% | 5.5% | Fitted |
+| Users with no failures in 212 days | **48%** | **33%** | Held back, missed |
+| Requests per active user-day | **1.3** | **2.0** | Held back, missed |
+| Per-user failure rate: mean, best 10%, worst 10% | 6.0%, 0%, 18% | 8%, 0.4%, 20% | Held back, different university |
+
+The first miss matters: B has too many users who never fail, which could exaggerate the effect. We therefore also run B with fewer saved passwords.
+
+Gossamer's session figures are not used. Its average of 2.25 attempts per session cannot be squared with 5% of requests failing if a success ends a session.
