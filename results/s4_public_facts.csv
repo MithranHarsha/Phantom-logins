@@ -1,0 +1,20 @@
+,value
+rows,31269264.0
+users,4304857.0
+catch_all_rows,14025899.0
+catch_all_successes,4.0
+successes,12541442.0
+users_with_a_success,3304501.0
+successes_per_user_mean,3.795259253969056
+successes_per_user_median,2.0
+successes_per_user_sd,9.346179193830071
+successes_per_user_max,5972.0
+listed_ip_rows,3096977.0
+known_users_failure_rate,0.2726803614027773
+last_day,391.0
+known users: rows,17243365.0
+known users: failure rate,0.2726803614027773
+not listed: rows,15797015.0
+not listed: failure rate,0.2570148854071481
+"Norway, not listed: rows",10651389.0
+"Norway, not listed: failure rate",0.19679771342498142
