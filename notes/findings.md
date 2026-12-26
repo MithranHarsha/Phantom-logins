@@ -22,7 +22,7 @@ HS19 says its estimates always err towards calling traffic legitimate. Here they
 It also misses attacks. With identical users and 7 days, a true 5% is reported as 1.3%. (`e1_recovery_summary.csv`)
 
 ### 3. More data does not help
-With no attack and realistic users, the reported ratio settles at 5.4% from 1 million to 10 million accounts. For identical users it falls towards zero (0.06% at 10 million). A longer ranking period makes it worse: 2.1%, 5.6% and 7.7% for 1, 7 and 28 days, because careful users are found more accurately. The 10 million row uses 5 sites. (`e3_scale_summary.csv`, `e3_largest_summary.csv`, `e1_recovery_summary.csv`)
+With no attack and realistic users, the reported ratio levels off: 5.5% at 1 million accounts and 5.4% at 10 million. For identical users it falls towards zero (0.06% at 10 million). A longer ranking period makes it worse: 2.1%, 5.6% and 7.7% for 1, 7 and 28 days, because careful users are found more accurately. The 10 million row uses 5 sites. (`e3_scale_summary.csv`, `e3_largest_summary.csv`, `e1_recovery_summary.csv`)
 
 ### 4. It needs lasting differences between users
 
