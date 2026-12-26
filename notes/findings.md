@@ -1,5 +1,49 @@
 # Findings
 
+## Stage 4, 26 December 2026 (part done: public data still to run)
+
+### 1. A repair helps, but fails the rule we set for it
+Counts alone cannot work (Stage 3), so the repair adds information: **was a failure followed by a success from the same person and device that day?** Real users usually get in. Guessers almost never do. We count every unresolved failure as an attack and read the answer as a ceiling.
+
+20 fresh sites, 300,000 accounts, attack already under way:
+
+| True attack ratio | 0% | 1% | 5% | 25% |
+|---|---|---|---|---|
+| HS19, accounts | 2.4% | 2.5% | 4.7% | 18.8% |
+| **Unresolved failures** | **0.9%** | **1.9%** | 5.9% | **26.1%** |
+| Site's own past | 0.2% | 0.2% | 0.2% | 0.2% |
+
+- **It failed the rule written beforehand**, which asked for a smaller error than HS19 at 1%, 5% and 25%, for new attacks and those under way. It won five of the six. At 5% under way HS19 was closer (average error 0.3 points against 0.9). HS19 is close there because two errors cancel: careful users push it up, and too few unattacked accounts push it down.
+- **It is always high** by the rate at which real users give up: 0.9 points here, 2.2 if people give up more, 3.1 if half of devices are not recognised. In that last case it is worse than HS19 when there is no attack (3.1% against 2.4%).
+- **Comparing with the site's own past** is the most accurate for new attacks (within 0.3 points) and blind to those already under way.
+- HS19 applied to unresolved failures lowers the false attack to 0.6%, but reports a new 25% attack as 3.0%.
+
+(`s4_repair_summary.csv`)
+
+### 2. How quiet must an attacker be?
+Largest attack we tried that each alarm catches within a week on at most half of 60 sites, out of about 28,400 requests a day:
+
+| Alarm | New attack | New, copying real browsers | Already under way |
+|---|---|---|---|
+| Unresolved failures, fixed limit | 0.2% (57 a day) | 0.2% | **0.2%** |
+| Unresolved failures against own past | 0.2% (57) | 0.2% | never caught |
+| CUSUM, small step | 0.5% (142) | 0.5% | never caught |
+| Failure rate against own past | 0.5% (142) | 0.5% | never caught |
+| HS19, browsers | 1.5% (426) | 10% (2,840) | 1.5% |
+| PROS | 1.5% (426) | never caught | 3% |
+| Failure rate, fixed limit | 3% (852) | 3% | 3% |
+| HS19, accounts | 7% (1,988) | 7% | 5% |
+| Failures per address | never caught | never caught | never caught |
+
+"Never caught" means up to one attack request per real request, the largest tried. Ratios were tried in steps, so the true limits lie between steps. (`s4_quiet_summary.csv`)
+
+### Limits
+- The unresolved-failure results lean on the simulator's giving-up behaviour, which is assumed, not measured.
+- The fixed limit for unresolved failures comes from other quiet sites. We varied how much trouble sites have, not how readily their users give up, which flatters it.
+- An attacker working from a user's own device could hide among resolved failures. Not tested.
+
+---
+
 ## Stage 3, 26 December 2026
 
 ### 1. Counts alone cannot settle it, however much data there is
