@@ -28,6 +28,7 @@ class StreamConfig:
     warmup_days: int = 30
     days: int = 21
     wobble: float = 0.1  # sd of the log of each day's site-wide trouble
+    site_spread: float = 0.0  # sd of the log of how much trouble this site has overall
     local_tastes: float = 0.0  # share of users whose browser choice depends on region
 
 
@@ -54,6 +55,8 @@ class Stream:
         desktop = np.where(local, (desktop + self.region) % DESKTOP_BROWSERS, desktop)
         mobile = np.where(local, (mobile + self.region) % MOBILE_BROWSERS, mobile)
         self.browser = np.stack([desktop, DESKTOP_BROWSERS + mobile])
+        level = np.exp(config.site_spread * np.random.default_rng([seed, 19]).standard_normal())
+        people.typo, people.forget = np.minimum(people.typo * level, 0.5), people.forget * level
         people.period(config.warmup_days)
         self.quiet = []
         for _ in range(config.days):

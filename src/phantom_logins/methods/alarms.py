@@ -37,6 +37,16 @@ class SiteFailureRate(Alarm):
         return day.failures.sum() / (day.failures.sum() + day.successes.sum())
 
 
+class RelativeFailureRate(SiteFailureRate):
+    """Today's failure rate against this site's own past average."""
+
+    def learn(self, history):
+        self.past = np.mean([super(RelativeFailureRate, self).rate(d) for d in history])
+
+    def rate(self, day):
+        return super().rate(day) / self.past
+
+
 class Cusum(Alarm):
     """Javed and Paxson 2013, first stage only, without dropping single-source attacks."""
 
@@ -93,6 +103,7 @@ class ProsShare(Alarm):
 ALARMS = {
     "failures per address": AddressFailures,
     "site failure rate": SiteFailureRate,
+    "failure rate against own past": RelativeFailureRate,
     "CUSUM, published step": Cusum,
     "CUSUM, small step": lambda: Cusum(k=0.5),
     "HS19, accounts": HS19Accounts,

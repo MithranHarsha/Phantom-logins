@@ -1,0 +1,21 @@
+{
+  "command": "uv run python experiments/s3_alarms.py",
+  "commit": "557e5b30b298c4222b32ddbc0589d4a4e711246c",
+  "uncommitted_code": false,
+  "seeds": {
+    "tuning": [
+      1000,
+      1199
+    ],
+    "test": [
+      0,
+      59
+    ]
+  },
+  "seconds": 88.7,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}

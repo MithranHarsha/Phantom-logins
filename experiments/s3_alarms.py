@@ -39,8 +39,8 @@ def learn(stream, attack=None):
 
 
 def one(job):
-    seed, wobble = job
-    s = Stream(StreamConfig(days=LEARN + WATCH, wobble=wobble), seed)
+    seed, wobble, spread = job
+    s = Stream(StreamConfig(days=LEARN + WATCH, wobble=wobble, site_spread=spread), seed)
     quiet = learn(s)
     runs = [("quiet", 0.0, week(s, quiet))]
     if seed in TEST:
@@ -48,7 +48,7 @@ def one(job):
             for r in RATIOS:
                 a = Attack(r, **kw)
                 runs.append((kind, r, week(s, learn(s, a) if kind == "already under way" else quiet, a)))
-    return [{"wobble": wobble, "seed": seed, "kind": k, "ratio": r, "method": m,
+    return [{"wobble": wobble, "spread": spread, "seed": seed, "kind": k, "ratio": r, "method": m,
              **{f"day{i + 1}": x for i, x in enumerate(v)}} for k, r, w in runs for m, v in w.items()]
 
 
@@ -58,40 +58,40 @@ def wilson(k, n):
     return (mid - half) / (1 + Z**2 / n), (mid + half) / (1 + Z**2 / n)
 
 
-def evaluate(d, method, wobble, threshold, label):
+def evaluate(d, method, wobble, spread, threshold, label):
     cols = [f"day{i + 1}" for i in range(WATCH)]
     rows = []
-    test = d[(d.method == method) & (d.wobble == wobble) & d.seed.isin(TEST)]
+    test = d[(d.method == method) & (d.wobble == wobble) & (d.spread == spread) & d.seed.isin(TEST)]
     for (kind, ratio), g in test.groupby(["kind", "ratio"], sort=False):
         fired = g[cols].fillna(-np.inf).to_numpy() > threshold
         hit = fired.any(1)
         low, high = wilson(hit.sum(), hit.size)
-        rows.append({"wobble": wobble, "method": method, "threshold_rule": label, "threshold": threshold,
+        rows.append({"wobble": wobble, "spread": spread, "method": method, "threshold_rule": label, "threshold": threshold,
                      "kind": kind, "ratio": ratio, "sites": hit.size, "detected": hit.mean(), "low": low,
                      "high": high, "median_days": np.median(fired.argmax(1)[hit] + 1) if hit.any() else np.nan})
     return rows
 
 
 if __name__ == "__main__":
-    jobs = [(s, w) for w in (0.1, 0.0, 0.2) for s in [*TUNING, *TEST]]
+    conditions = [(0.1, 0.3), (0.1, 0.0), (0.0, 0.0), (0.2, 0.0)]
+    jobs = [(s, w, x) for w, x in conditions for s in [*TUNING, *TEST]]
     with save_meta("s3_alarms", {"tuning": [1000, 1199], "test": [0, 59]}), ProcessPoolExecutor(8) as pool:
         d = pd.DataFrame([r for x in pool.map(one, jobs, chunksize=2) for r in x])
         d.round(6).to_csv(RESULTS / "s3_alarms_sites.csv.gz", index=False)
         rows = []
-        for w in d.wobble.unique():
+        for w, sp in conditions:
             for m in ALARMS:
-                t = d[(d.method == m) & (d.wobble == w) & d.seed.isin(TUNING)]
+                t = d[(d.method == m) & (d.wobble == w) & (d.spread == sp) & d.seed.isin(TUNING)]
                 peak = t.filter(like="day").fillna(-np.inf).max(axis=1)
-                rows += evaluate(d, m, w, np.quantile(peak, 0.95, method="higher"), "matched")
+                rows += evaluate(d, m, w, sp, np.quantile(peak, 0.95, method="higher"), "matched")
                 for label, x in PUBLISHED.get(m, {}).items():
-                    rows += evaluate(d, m, w, x, label)
+                    rows += evaluate(d, m, w, sp, x, label)
         out = pd.DataFrame(rows)
         out.to_csv(RESULTS / "s3_alarms_summary.csv", index=False)
     m = out[out.threshold_rule == "matched"]
-    for w in m.wobble.unique():
-        print("wobble", w)
-        print((m[m.wobble == w].pivot_table(index=["kind", "method"], columns="ratio", values="detected", sort=False) * 100).round(0).to_string())
-    x = m[(m.wobble == 0.1)]
-    print(x.pivot_table(index=["kind", "method"], columns="ratio", values="median_days", sort=False).to_string())
-    print(out[out.threshold_rule != "matched"][lambda q: q.wobble == 0.1].pivot_table(
-        index=["method", "threshold_rule", "kind"], columns="ratio", values="detected", sort=False).round(2).to_string())
+    for w, sp in conditions[:2]:
+        x = m[(m.wobble == w) & (m.spread == sp)]
+        print("wobble", w, "site spread", sp)
+        print((x.pivot_table(index=["kind", "method"], columns="ratio", values="detected", sort=False) * 100).round(0).to_string())
+    x = out[(out.threshold_rule != "matched") & (out.kind == "quiet")]
+    print(x[["wobble", "spread", "method", "threshold_rule", "detected"]].to_string())

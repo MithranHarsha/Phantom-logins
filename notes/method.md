@@ -165,3 +165,8 @@ Gossamer's session figures are not used. Its average of 2.25 attempts per sessio
 **Changed after a first trial of the code on one site, before any comparison was run**
 - **PROS similarity test.** The first version was a likelihood-ratio test that assumed independent requests. The same people log in repeatedly, so it called ordinary regions different and PROS never answered. We now use a plain divergence cutoff (Jensen-Shannon, a symmetric KL), as first specified. The cutoff is the smallest of 0.005, 0.01, 0.02, 0.05 and 0.1 at which PROS sees at least 95% of quiet tuning sites as fully clean. (A first rule, that PROS merely gives an answer, was met by any cutoff and was dropped.) It is chosen by `experiments/s3_tune_pros.py`, which never sees an attack.
 - **HS19 browser alarm.** Interval limit 50%, because at 25% it declined on quiet days but answered under attack, which would have leaked the answer.
+
+**26 December 2026, after seeing the first alarm comparison**
+- Every simulated site had the same normal failure rate, so thresholds tuned on quiet sites transferred perfectly. That handed absolute alarms information a real site would lack. We added `site_spread`: each site's typos and forgetting are scaled by its own factor (log sd 0.3, chosen from Gossamer's two universities at 5.0% and 7.7%). **This is now the main comparison.** The original version is still run and reported.
+- Added an alarm that compares today's failure rate with the site's own past.
+- HS19 per-request odds: rearranged equation 12 to avoid 0/0 when a region has almost no attack. Found by a test, before any comparison.
