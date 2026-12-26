@@ -1,0 +1,14 @@
+published: mean .08, p10 ~.004, p90 ~.20
+conc 3 p10 0.0000 p90 0.260
+conc 5 p10 0.0005 p90 0.229
+conc 8 p10 0.0033 p90 0.204
+conc 12 p10 0.0084 p90 0.183
+conc 20 p10 0.0179 p90 0.161
+conc None rank 1d: true 0%->0.3% (sd 0.08%)  true 1%->0.3% (sd 0.07%)  true 5%->0.5% (sd 0.12%)  true 25%->3.6% (sd 0.23%)  
+conc None rank 7d: true 0%->0.3% (sd 0.08%)  true 1%->0.3% (sd 0.06%)  true 5%->1.2% (sd 0.12%)  true 25%->23.1% (sd 0.25%)  
+conc 5 rank 1d: true 0%->2.4% (sd 0.09%)  true 1%->2.5% (sd 0.12%)  true 5%->2.6% (sd 0.15%)  true 25%->5.7% (sd 0.18%)  
+conc 5 rank 7d: true 0%->6.4% (sd 0.08%)  true 1%->6.5% (sd 0.08%)  true 5%->7.6% (sd 0.09%)  true 25%->31.0% (sd 0.18%)  
+conc 8 rank 1d: true 0%->1.8% (sd 0.08%)  true 1%->1.8% (sd 0.08%)  true 5%->2.0% (sd 0.09%)  true 25%->5.1% (sd 0.19%)  
+conc 8 rank 7d: true 0%->5.5% (sd 0.08%)  true 1%->5.6% (sd 0.08%)  true 5%->6.6% (sd 0.10%)  true 25%->29.9% (sd 0.17%)  
+conc 12 rank 1d: true 0%->1.4% (sd 0.09%)  true 1%->1.4% (sd 0.10%)  true 5%->1.6% (sd 0.12%)  true 25%->4.6% (sd 0.14%)  
+conc 12 rank 7d: true 0%->4.7% (sd 0.08%)  true 1%->4.7% (sd 0.10%)  true 5%->5.8% (sd 0.11%)  true 25%->28.7% (sd 0.15%)  
