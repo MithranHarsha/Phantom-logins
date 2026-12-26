@@ -1,5 +1,94 @@
 # Findings
 
+## Stage 3, 26 December 2026
+
+### 1. Counts alone cannot settle it, however much data there is
+**This is a proof, not only a simulation.** Take a site with no attack where users differ. A second site can be built where users differ less, or not at all, and an attacker makes up the difference. Every success and failure count then has exactly the same distribution on both, for every account and period. The proof is in `src/phantom_logins/sim/twins.py`.
+
+| Site | True ratio | HS19 reports | Told apart from the first site |
+|---|---|---|---|
+| No attack, users differ | 0% | 4.2% | |
+| Some attack, users differ less | 3.6% | 4.2% | 6% of pairs, about what chance gives (5%) |
+| More attack, users identical | 6.7% | 4.2% | 6% of pairs |
+| Control: no attack, 5% more failures | 0% | 4.5% | 100% of pairs |
+
+So no method that uses only these counts can tell the first three apart. It must assume something about users or bring outside information. HS19 assumes that users do not differ.
+
+The proof covers requests that arrive independently. Order and timing, such as a success seconds after a failure, are not counts and might help. It also needs an attacker who sends more to some accounts than others in just the right pattern, so it shows what cannot be ruled out, not what is likely. (`s3_twins_summary.csv`)
+
+### 2. Which alarm catches a new attack?
+100,000 accounts, about 28,000 requests a day, 14 days to learn and 7 to detect. Every method is set to raise a false alarm in about 1 quiet week in 20. Sites differ in their normal failure rate. Share of 60 sites where the attack was caught:
+
+| Alarm | 1% attack | 2% | 5% | 10% | 2%, copying real users |
+|---|---|---|---|---|---|
+| CUSUM, small step | **100%** | 100% | 100% | 100% | 100% |
+| Failure rate against the site's own past | 88% | 98% | 100% | 100% | 98% |
+| HS19, browsers | 17% | 75% | 100% | 100% | 7% |
+| PROS | 28% | 68% | 95% | 97% | 3% |
+| CUSUM, published step | 5% | 23% | 100% | 100% | 33% |
+| Failure rate against a fixed limit | 5% | 13% | 80% | 100% | 13% |
+| HS19, accounts | 5% | 5% | 7% | 53% | 5% |
+| Failures per address | 5% | 5% | 5% | 5% | 5% |
+
+- With 60 sites, each figure is uncertain by up to about 13 points either way. The top two cannot be separated at 0.5% attacks (43% and 40%).
+- **Comparing a site with its own past beat the more elaborate methods here.**
+- **Counting failures per address** caught every attack from 5 addresses, and none spread over 10,000.
+- The published CUSUM step was designed to catch jumps of 10 failures per 100, so missing small attacks is by design. The small step is ours.
+
+(`s3_alarms_summary.csv`)
+
+### 3. If the attack was already there, the ranking flips
+The same attack, but also present while each alarm learned:
+
+| Alarm | 2% attack | 5% | 10% |
+|---|---|---|---|
+| HS19, browsers | **75%** | **100%** | **100%** |
+| PROS | 3% | 68% | 92% |
+| HS19, accounts | 5% | 10% | 100% |
+| Failure rate against a fixed limit | 13% | 80% | 100% |
+| CUSUM, small step | 2% | 2% | 3% |
+| Failure rate against own past | 2% | 0% | 0% |
+
+**This is where the HS19 idea earns its place.** Alarms that learn from the past accept the attack as normal. HS19 with browser groups does not need a clean past, only a clean browser. It fails if the attacker copies real browsers.
+
+Fixed limits do well here only because their threshold comes from other sites known to be quiet, which is outside information. (`s3_alarms_summary.csv`)
+
+### 4. Our first comparison was misleading
+At first every site had the same normal failure rate. The fixed limit then caught 98% of 1% attacks. Once sites differed, it caught 5%. Both versions are kept in the results.
+
+### 5. PROS errs low, as it claims
+- It reported 0.0% with no attack, and still 0.5% when 30% of users chose browsers by region, which breaks its main assumption.
+- As a measure of size it is very low: a true 25% was reported as 8.9%, and 0% when the attacker copied real users. It is meant as a minimum.
+- This depends on the similarity cutoff, which the paper does not give. A stricter one (0.005) reported 4.6% with no attack in the second case.
+
+(`s3_share_summary.csv`)
+
+### 6. Picking out attack requests
+
+| Share of attack requests caught while flagging 1% of real ones | Few sources | Spread out, 5% attack | Copying real users |
+|---|---|---|---|
+| PROS | 100% | 33% | 1% (chance) |
+| HS19 odds | 100% | 35% | 1% (chance) |
+| Reference: flag a random fifth of failed logins | 20% | 20% | 20% |
+
+Both use only region and browser, so an attacker who copies those is invisible to them. (`s3_ranking_summary.csv`)
+
+## Hypotheses after Stage 3
+
+| | Status |
+|---|---|
+| H1, H2, H3 | Supported on both simulators, for account groups |
+| H4: IP and browser groups fail less | Mixed (Stage 2) |
+| H5: user differences and attack cannot be separated from counts alone | **Proved** for independently arriving requests, and confirmed by simulation |
+
+## What Stage 3 does not establish
+- **Real detection rates.** These depend on how much sites vary from day to day (log sd 0.1) and from each other (0.3). Both are assumptions. Weekly patterns and term starts are not simulated, and would hurt alarms that compare with the past.
+- **A fair test of per-address rules.** Every user has their own address here, which flatters them.
+- **PROS or HS19 at the scale they were meant for.** Both papers ask for far more traffic than 28,000 requests a day.
+- **That the published settings are bad.** With the published limit of 20, CUSUM raised a false alarm in 10% to 18% of quiet weeks here, on traffic it was not designed for.
+
+---
+
 ## Stage 2, 26 December 2026
 
 Simulator B (behaviour-based), IP and browser groups, and how long user differences last. Defaults for B: 300,000 accounts, 0.28 requests a day, 28 days of ranking, 7 of estimation, 20 sites per row. Every "no attack" figure should be read against a noise floor of about 0.3% on A and 0.6% on B, which is what remains when nothing about users lasts.
