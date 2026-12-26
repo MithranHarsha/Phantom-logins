@@ -74,7 +74,7 @@ Four separate 28-day periods. **The true amount of attack traffic is unknown.**
 | Unresolved failures | 21% to 26% | 13% to 15% | |
 
 - **Most of what HS19 reports for accounts depends on the same accounts failing more month after month.** That is what careful and careless users would produce, and also what repeated attacks on the same accounts would. By the Stage 3 proof, these counts cannot say which.
-- **Bad news for our repair.** 59% to 71% of failures are unresolved in the Norwegian data, against 18% in the simulator. Either many are attacks, or real people give up far more often than we assumed, or replacing IP addresses and shifting times broke the link. If real users give up that much, the ceiling is too high to be useful.
+- **Bad news for our repair.** 62% to 65% of failures are unresolved in the Norwegian data, against 18% in the simulator. Either many are attacks, or real people give up far more often than we assumed, or replacing IP addresses and shifting times broke the link. If real users give up that much, the ceiling is too high to be useful.
 
 (`s4_public_methods.csv`, `s4_public_chosen_methods.csv`)
 
