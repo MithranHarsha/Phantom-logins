@@ -281,20 +281,18 @@ On A, the invented attack is proportional to the share of users who keep their f
 | H4: IP and browser groups fail less than accounts | **Mixed.** True for browsers with devices apart. IP groups can be worse |
 | H5 | Not tested yet |
 
-## Go or no-go
+## Whether to continue
 
-The plan's table, compared with the results:
+Rules set beforehand, compared with the results:
 
-| Outcome in the plan | Did it happen? |
+| Outcome | Did it happen? |
 |---|---|
 | On both simulators, and does not shrink with scale: continue | **Yes, for account groups** |
 | Only with account groups: continue, claim limited to them | Partly. IP groups are affected too; browsers with devices apart are not |
 | Vanishes at large scale: reframe | No |
 | On only one simulator: stop | No |
 
-**Recommendation: go, with a narrower claim.** Say that the account grouping suggested in the paper, and sometimes IP grouping, invents a small attack, and that browser groups with devices apart avoid it when browser choice is unrelated to failures.
-
-**Decision: go, with the narrower claim** (26 December 2026).
+**Decision (26 December 2026): continue, with a narrower claim.** The account grouping suggested in the paper, and sometimes IP grouping, invents a small attack, and that browser groups with devices apart avoid it when browser choice is unrelated to failures.
 
 ## What Stage 2 does not establish
 - **That this happens on real sites.** Both simulators are ours, and both assume some lasting differences.

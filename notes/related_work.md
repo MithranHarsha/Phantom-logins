@@ -2,11 +2,9 @@
 
 Checked 26 December 2026.
 
-## Novelty statement (approved 26 December 2026)
+## What is new here
 
 > Herley and Schechter (2019) proposed estimating login attack traffic without labels, by treating the group with the lowest failure rate as attack-free. We found no published test of that estimate against known truth. We test it, and ask whether lasting differences between legitimate users make it report attacks that are not there.
-
-Do not say "first", "nobody has" or "the method is broken".
 
 ## Closest work
 
@@ -42,5 +40,4 @@ A web search for public code implementing HS19 found none.
 ## Limits of this check
 - The lists come from Semantic Scholar and look incomplete. **Google Scholar has not been checked.**
 - Work that criticises the method without citing it could be missed.
-- Herley 2023 is unread. It is a follow-up by the same author and could discuss this weakness. **Read it before publishing any novelty claim.**
-- Repeat the search before release.
+- Herley 2023 is unread. It is a follow-up by the same author and could discuss this weakness.

@@ -4,6 +4,18 @@ Written 26 December 2026, during Stage 0. Each method is described from its pape
 
 Notation: `L` successful logins, `F` failed logins, `p` legitimate failure rate, `c = p/(1-p)`, `k` a group of traffic.
 
+## Predictions, written before the study
+
+| | Prediction | Wrong if |
+|---|---|---|
+| H1 | With realistic users and no attack, HS19 with account groups reports an attack | The reported ratio is below 1% on both simulators |
+| H2 | More data does not fix H1 | The reported ratio falls towards zero as the site grows |
+| H3 | Shuffling failures between users removes it | It survives the shuffle, which would mean our code or explanation is wrong |
+| H4 | IP and browser groups fail less than account groups | They invent as much or more |
+| H5 | User variation and attack cannot be separated from `F` and `L` alone | Some estimator using only those counts recovers both |
+
+`F` is failed logins and `L` successful ones. Results are in `findings.md`.
+
 ## 1. HS19: Herley and Schechter 2019 (read in full)
 
 ### Assumptions

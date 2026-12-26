@@ -76,13 +76,17 @@ src/phantom_logins/score/     theory and scoring
 experiments/                  one script per experiment, plus the figure
 scripts/                      rerun everything and compare
 results/                      every number quoted in the notes
-notes/                        plan, method details, related work, findings
+notes/                        method details, related work, findings
 pilot/                        first rough version, kept unchanged
 ```
 
 ## Status
 
 The planned experiments are finished. Before publishing, Herley's 2023 follow-up paper still has to be read.
+
+## Licence
+
+Code and notes are under the [MIT licence](LICENSE). The public dataset is not included and has its own licence (CC BY 4.0).
 
 ## Main sources
 
