@@ -1,12 +1,12 @@
 {
   "command": "uv run python experiments/s4_public_checks.py",
-  "commit": "57022746ee4e052466251a9f8c0d24e0a52fe47d",
-  "uncommitted_code": true,
+  "commit": "7afa53c8a06a0d6e8b41c190ed489f27132c59c5",
+  "uncommitted_code": false,
   "seeds": [
     0,
     1
   ],
-  "seconds": 14.8,
+  "seconds": 14.7,
   "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
   "python": "3.14.7",
   "numpy": "2.5.5",

@@ -1,6 +1,6 @@
 # Findings
 
-## Stage 4, 26 December 2026 (part done: public data still to run)
+## Stage 4, 26 December 2026
 
 ### 1. A repair helps, but fails the rule we set for it
 Counts alone cannot work (Stage 3), so the repair adds information: **was a failure followed by a success from the same person and device that day?** Real users usually get in. Guessers almost never do. We count every unresolved failure as an attack and read the answer as a ceiling.
@@ -41,6 +41,47 @@ Largest attack we tried that each alarm catches within a week on at most half of
 - The unresolved-failure results lean on the simulator's giving-up behaviour, which is assumed, not measured.
 - The fixed limit for unresolved failures comes from other quiet sites. We varied how much trouble sites have, not how readily their users give up, which flatters it.
 - An attacker working from a user's own device could hide among resolved failures. Not tested.
+
+### 3. Public data: differences between users seem to last
+The RBA dataset has 31.3M logins over about 13 months from a Norwegian service. Values were replaced by stand-ins, but each user's logins were kept together: successful logins per user match the paper exactly (mean 3.8, median 2, SD 9.35, maximum 5,972).
+
+One user ID holds 14.0M rows with 4 successes. We treat it as "unknown username" and leave it out.
+
+How much of the variance in users' failure rates is shared by two 28-day blocks, for logins from Norway and not from a listed attack IP, without the 0.1% of users with most failures:
+
+| Days between blocks | 28 | 140 | 280 |
+|---|---|---|---|
+| All such users | 0.0286 | 0.0246 | 0.0232 |
+| Users who succeeded in the first 56 days | 0.0111 | 0.0095 | 0.0090 |
+| Simulator B | 0.0035 | 0.0022 | 0.0022 |
+
+**About 80% of the shared difference at one month is still there at nine.** This was the largest open question after Stage 1: the false attack needs lasting differences, and we had no data on whether they last.
+
+We tried to break it with two checks added after seeing the result:
+- **Shuffled timing?** If synthesis had scrambled each user's logins over the year, any difference would look permanent. It did not fully: after a failure, the next login fails more often than after shuffling each user's own outcomes (43% against 35% at a one-day gap), and the link weakens with time. Partial scrambling cannot be ruled out, and would make differences look more lasting than they are.
+- **Fake accounts?** 1.0M user IDs never succeed. The second row of the table uses only users already seen to succeed. The level falls by more than half, and most of it still lasts.
+
+Without the trimming, the figure is about 20 to 65 times larger and comes from very few accounts: the interval collapses whenever they are not sampled. (`s4_persistence.csv`, `s4_persistence_chosen.csv`, `s4_timing_check.csv`)
+
+### 4. Public data: what the methods report
+Four separate 28-day periods. **The true amount of attack traffic is unknown.**
+
+| Method | All known users | Norway, not listed IPs | Same, succeeded early on |
+|---|---|---|---|
+| HS19, accounts | 23% to 27% | 15% to 16% | 6% to 11% |
+| HS19, accounts, users swapped between periods | 1% to 2% | 1% to 3% | 1% to 3% |
+| HS19, browsers | 19% to 21% | 7% to 11% | |
+| Unresolved failures | 21% to 26% | 13% to 15% | |
+
+- **Most of what HS19 reports for accounts depends on the same accounts failing more month after month.** That is what careful and careless users would produce, and also what repeated attacks on the same accounts would. By the Stage 3 proof, these counts cannot say which.
+- **Bad news for our repair.** 59% to 71% of failures are unresolved in the Norwegian data, against 18% in the simulator. Either many are attacks, or real people give up far more often than we assumed, or replacing IP addresses and shifting times broke the link. If real users give up that much, the ceiling is too high to be useful.
+
+(`s4_public_methods.csv`, `s4_public_chosen_methods.csv`)
+
+## What Stage 4 does not establish
+- **That HS19 is wrong on this dataset.** No one knows its true attack share.
+- **That users of other sites differ for this long.** This is one service, synthesized, where a typical user logs in twice a year.
+- **That the repair works on real traffic.** It was only tested where giving up is rare.
 
 ---
 
