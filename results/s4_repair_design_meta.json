@@ -1,0 +1,15 @@
+{
+  "command": "uv run python experiments/s4_repair.py",
+  "commit": "91b523fb0957c2a4f20e8d320ef06a29ec1747cb",
+  "uncommitted_code": true,
+  "seeds": [
+    7000,
+    7005
+  ],
+  "seconds": 9.0,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}

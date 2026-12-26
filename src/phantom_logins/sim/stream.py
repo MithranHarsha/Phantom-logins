@@ -100,6 +100,7 @@ class Stream:
         L, F = self.cells(day)
         acc_l, acc_f = (np.bincount(u, x, n).astype(np.int64) for x in (l, f))
         address = f[f > 0]
+        unresolved = int(f[l == 0].sum())
         # One block per user and device keeps each person's retries together.
         order = rng.permutation(l.size)
         blocks = np.stack([f[order], l[order]], 1).ravel()
@@ -113,6 +114,7 @@ class Stream:
             p = self.profile(attack).ravel()
             al, af = (rng.multinomial(x, p).reshape(L.shape) for x in (hits, misses))
             attacks = al + af
+            unresolved += int(misses)
             L, F = L + al, F + af
             pool = np.flatnonzero(np.random.default_rng([self.seed, 17]).random(n) < attack.targeted_share)
             acc_l = acc_l + np.bincount(rng.choice(pool, hits), minlength=n)
@@ -125,4 +127,4 @@ class Stream:
             )
         whole = flags.size // EVENT * EVENT
         events = flags[:whole].reshape(-1, EVENT).sum(1)
-        return Day(events, address, L, F, acc_l, acc_f), attacks
+        return Day(events, address, L, F, acc_l, acc_f, unresolved), attacks

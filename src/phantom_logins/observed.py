@@ -43,6 +43,23 @@ class Day:
     failures: np.ndarray  # [region, browser]
     account_successes: np.ndarray
     account_failures: np.ndarray
+    unresolved: int | None = None  # failures with no success for that account and device that day
+
+
+@dataclass(frozen=True)
+class LinkedWindow(Window):
+    """Counts per account, plus failures not followed by a success.
+
+    Unresolved: no success for the same account from the same device on the same day.
+    Needs a site to recognise devices, by cookie or address. Counts alone cannot give this.
+    """
+
+    unresolved: np.ndarray
+
+
+def require_linked(*windows):
+    if any(type(w) is not LinkedWindow for w in windows):
+        raise TypeError("this estimator accepts LinkedWindow only, so labels cannot reach it")
 
 
 def require_days(days):

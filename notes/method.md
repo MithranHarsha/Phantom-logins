@@ -170,3 +170,17 @@ Gossamer's session figures are not used. Its average of 2.25 attempts per sessio
 - Every simulated site had the same normal failure rate, so thresholds tuned on quiet sites transferred perfectly. That handed absolute alarms information a real site would lack. We added `site_spread`: each site's typos and forgetting are scaled by its own factor (log sd 0.3, chosen from Gossamer's two universities at 5.0% and 7.7%). **This is now the main comparison.** The original version is still run and reported.
 - Added an alarm that compares today's failure rate with the site's own past.
 - HS19 per-request odds: rearranged equation 12 to avoid 0/0 when a region has almost no attack. Found by a test, before any comparison.
+
+## Stage 4 rules, written 26 December 2026 before the final runs
+
+**Repairs (E10).** Counts alone cannot separate careful users from an attack, so a repair needs other information. Two sources, five estimates:
+- **Own past:** the site's failure rate in an earlier 28 days replaces the lowest group's.
+- **Unresolved failures:** a failure is resolved if the same account then or earlier that day succeeds from the same device. Guessers almost never succeed. We try counting all unresolved failures as attack, HS19 on unresolved failures only, and unresolved failures against the site's own past.
+
+Designed on seeds 7000 to 7005 (`s4_repair_design`), where results were seen before this was written. Tested once on seeds 9000 to 9019.
+
+**The proposed repair is "unresolved, all", read as a ceiling.** It passes if, on the fresh seeds, it reports less than half of what HS19 reports with no attack, and has a smaller average error at 1%, 5% and 25%, for new attacks and for those under way.
+
+**Expected failures, from the design seeds:** it is always high by the rate at which real users give up. That grows when devices are not recognised or people give up more. Anything compared with the site's own past should be blind to an attack already under way.
+
+**Quiet attacker (E9).** Same daily traffic and false-alarm matching as Stage 3, sites differing (log sd 0.3), fresh test seeds 9000 to 9059. For each alarm: the largest tried attack that is caught on at most half of the sites within 7 days. Successes are assumed at 1 per 1,000 guesses.
