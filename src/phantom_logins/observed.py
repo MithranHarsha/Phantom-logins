@@ -31,3 +31,20 @@ class Observed:
 def require_observed(data):
     if type(data) is not Observed:
         raise TypeError("estimators accept Observed only, so labels cannot reach them")
+
+
+@dataclass(frozen=True)
+class Day:
+    """One day of traffic, as a site would see it. No labels."""
+
+    events: np.ndarray  # failures in each run of 100 consecutive requests
+    address_failures: np.ndarray  # failures from each IP address that had any
+    successes: np.ndarray  # [region, browser]
+    failures: np.ndarray  # [region, browser]
+    account_successes: np.ndarray
+    account_failures: np.ndarray
+
+
+def require_days(days):
+    if not days or any(type(d) is not Day for d in days):
+        raise TypeError("alarms accept a list of Day only, so labels cannot reach them")

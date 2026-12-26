@@ -143,3 +143,25 @@ Tuned to university 1 in Gossamer, without running any detection method. Figures
 The first miss matters: B has too many users who never fail, which could exaggerate the effect. We therefore also run B with fewer saved passwords.
 
 Gossamer's session figures are not used. Its average of 2.25 attempts per session cannot be squared with 5% of requests failing if a success ends a session.
+
+## Stage 3 rules, written 26 December 2026 before any scoring
+
+**Look-alike sites (E6).** The construction and its proof are in `src/phantom_logins/sim/twins.py`. H5 fails if any count-only estimator separates the twins.
+
+**Daily traffic.** Simulator B, 100,000 accounts, about 28,000 requests a day. Every alarm first learns from 14 days, then scores 7. All days share a site-wide wobble in typos and forgetting (log sd 0.1), because a perfectly steady site would flatter simple alarms. The size of the wobble is an assumption, so we also run 0 and 0.2.
+
+**Matched false alarms.** Each method's threshold is the 95th percentile of its highest score over a quiet week, from 200 tuning sites (seeds from 1000). So about 1 quiet week in 20 raises a false alarm. Attacks are scored on 60 other sites (seeds from 0). "Detected" means an alarm within 7 days.
+
+**Attackers.** Spread out: 10,000 addresses, 5 browsers, 12 of 25 regions. Few sources: 5 addresses, 1 browser, 1 region. Look-alike: 10,000 addresses, same browsers and regions as real users. Already under way: as spread out, but also present while the alarm learns.
+
+**Choices made for each method**
+- **CUSUM:** first stage only. The paper drops alerts caused by one source; we keep them, because we ask whether there is any attack. The published step `k=5` looks for a jump of 10 failures per 100. We add `k=0.5`, for smaller jumps.
+- **PROS:** the paper gives no cutoff for "proportional". See the change below. Learning on past days and scoring new ones follows the paper. Using its attack-share floor as an alarm is our idea.
+- **HS19 as an alarm:** the reported ratio for the day. The interval limit is loosened to 25%, or it would decline most days.
+- **HS19 per-request odds:** groups are regions, the feature is browser, devices apart.
+- **Request ranking** covers PROS and HS19 only, with "did this login fail?" as a plain reference.
+- **PROS when its own assumption fails:** a share of users pick browsers by region (`local_tastes`).
+
+**Changed after a first trial of the code on one site, before any comparison was run**
+- **PROS similarity test.** The first version was a likelihood-ratio test that assumed independent requests. The same people log in repeatedly, so it called ordinary regions different and PROS never answered. We now use a plain divergence cutoff (Jensen-Shannon, a symmetric KL), as first specified. The cutoff is the smallest of 0.005, 0.01, 0.02, 0.05 and 0.1 at which PROS sees at least 95% of quiet tuning sites as fully clean. (A first rule, that PROS merely gives an answer, was met by any cutoff and was dropped.) It is chosen by `experiments/s3_tune_pros.py`, which never sees an attack.
+- **HS19 browser alarm.** Interval limit 50%, because at 25% it declined on quiet days but answered under attack, which would have leaked the answer.

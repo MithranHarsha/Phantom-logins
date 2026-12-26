@@ -89,7 +89,7 @@ The plan's table, compared with the results:
 
 **Recommendation: go, with a narrower claim.** Say that the account grouping suggested in the paper, and sometimes IP grouping, invents a small attack, and that browser groups with devices apart avoid it when browser choice is unrelated to failures.
 
-Decided by: *pending*
+**Decision: go, with the narrower claim** (26 December 2026).
 
 ## What Stage 2 does not establish
 - **That this happens on real sites.** Both simulators are ours, and both assume some lasting differences.

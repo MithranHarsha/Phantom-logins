@@ -88,10 +88,13 @@ class People:
         self.stale = np.zeros((2, users), bool)
         self.app_days = np.zeros(users, np.int32)
 
-    def day(self, L, F):
-        """Add one day of legitimate logins to L and F, both [device, user]."""
+    def day(self, L, F, trouble=1.0):
+        """Add one day of legitimate logins to L and F, both [device, user].
+
+        trouble scales everyone's typos and forgetting for that day.
+        """
         b, rng = self.b, self.rng
-        self.forgotten |= rng.random(self.n) < self.forget
+        self.forgotten |= rng.random(self.n) < self.forget * trouble
         for device, share in ((DESKTOP, 1 - self.mobile), (MOBILE, self.mobile)):
             sessions = rng.poisson(self.activity * share)
             who = np.flatnonzero(sessions)
@@ -120,7 +123,7 @@ class People:
             self.app_days[broken] = rng.geometric(1 / b.stale_app_days, broken.size)
 
             # Ordinary sessions: each attempt succeeds, fails and quits, or fails and retries.
-            slip = self.typo[who] * (b.mobile_typo_factor if device == MOBILE else 1)
+            slip = trouble * self.typo[who] * (b.mobile_typo_factor if device == MOBILE else 1)
             slip = slip + b.settling_failure * (self.settling[who] > 0)
             slip = np.where(saved, b.saved_failure, np.minimum(slip, 0.7))
             some = np.flatnonzero(n)
