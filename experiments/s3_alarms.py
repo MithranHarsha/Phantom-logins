@@ -77,7 +77,7 @@ if __name__ == "__main__":
     jobs = [(s, w, x) for w, x in conditions for s in [*TUNING, *TEST]]
     with save_meta("s3_alarms", {"tuning": [1000, 1199], "test": [0, 59]}), ProcessPoolExecutor(8) as pool:
         d = pd.DataFrame([r for x in pool.map(one, jobs, chunksize=2) for r in x])
-        d.round(6).to_csv(RESULTS / "s3_alarms_sites.csv.gz", index=False)
+        d.round(6).to_csv(RESULTS / "s3_alarms_sites.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
         rows = []
         for w, sp in conditions:
             for m in ALARMS:
