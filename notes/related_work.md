@@ -1,6 +1,6 @@
 # Related work and novelty check
 
-Checked 26 December 2026. Herley 2023 read and added on 28 December 2026.
+Checked 26 December 2026. Herley 2023 and the Google Scholar list were added on 28 December 2026.
 
 ## What is new here
 
@@ -49,8 +49,23 @@ Real login data and offline attack clustering. The data is not public.
 
 OpenAlex also lists 15 papers citing HS19. Titles only, and none looks like a test of it.
 
+### Google Scholar
+
+Google Scholar lists 20 citing papers. OpenAlex has 14 of them and one more, *Beyond risk scores* (2023), so there are 21 in all. **We found no test of HS19 in any of them.** The six that only Google Scholar lists:
+
+| Paper | What we read | What it does with HS19 |
+|---|---|---|
+| Bohuk 2024, thesis | Chapter 4 | Sets it aside (see above) |
+| Islam 2025, thesis | Every passage citing it | Background, and support for assuming that attacks are a small share and mostly fail. Says its own login data has no known truth |
+| Wilkens 2022, thesis | Every passage citing it | Suggests using it to filter out real logins before the thesis's own method. Does not test it |
+| Liu et al. 2022, LOG-OFF | Abstract only, paywalled | Not known. Builds a profile for each user from past failures, so it also treats users as different |
+| Wang 2021, thesis | Not found. Read the passage in the matching 2020 paper | The paper describes HS19 and notes its assumption fails for reused passwords |
+| Wiefling 2023, thesis | Abstract only | Not known. It is about risk-based login checks |
+
+The Wilkens thesis shows why a test is useful: it recommends the method for a real task without any warning about differences between users.
+
 A web search for public code implementing HS19 found none.
 
 ## Limits of this check
-- The lists come from Semantic Scholar and OpenAlex, and look incomplete. **Google Scholar has not been checked.**
+- LOG-OFF and the Wang and Wiefling theses could not be read in full. A few others were judged by title only.
 - Work that criticises the method without citing it could be missed.

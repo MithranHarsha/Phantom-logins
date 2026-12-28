@@ -25,7 +25,7 @@ Three results went against us:
 - **The size of the effect on a real site.** It depends on how much users differ and for how long. Our figures for the first come from two universities, and for the second from one synthesized dataset.
 - **That the authors of HS19 are wrong.** They state that they need an attack-free group whose failure rate matches the rest. We test what happens when that does not hold.
 - **That no method can work.** The proof covers counts only. Order, timing and device information are outside it.
-- **That nobody has shown this before.** We found no published test of HS19 against known truth, but Google Scholar was not checked. Herley (2023) uses the same estimate and states the assumption it needs. It does not test what happens when that fails (see `related_work.md`).
+- **That nobody has shown this before.** We found no published test of HS19 against known truth among the 21 papers citing it, but three could not be read in full and a few were judged by title. Herley (2023) uses the same estimate and states the assumption it needs. It does not test what happens when that fails (see `related_work.md`).
 
 The rest of this file gives each stage's results as they were written, newest first.
 

@@ -62,7 +62,7 @@ If you want to estimate attacks on a real login page, these results suggest:
 - The size of the false attack depends on how the simulated people behave: 1.3% to 1.7% across three versions that fit the published figures about equally well.
 - Every version misses one published figure: active users make about 1.3 requests a day, against 2.0.
 - Alarm results depend on how much I assumed failures vary from day to day and from site to site.
-- I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked. Herley's 2023 paper uses the same estimate and already states the assumption it needs. What is new here is measuring what happens when that assumption fails. See [related work](notes/related_work.md).
+- I found no earlier test of HS19 against known truth among the 21 papers that cite it. Three could not be read in full, a few were judged by title, and work that does not cite it could be missed. Herley's 2023 paper uses the same estimate and already states the assumption it needs. What is new here is measuring what happens when that assumption fails. See [related work](notes/related_work.md).
 
 ## Run it
 
