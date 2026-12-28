@@ -1,0 +1,461 @@
+kind,method,ratio,sites,caught,requests
+quiet,failures per address,0.0,60,0.016666666666666666,28005.137301587303
+quiet,site failure rate,0.0,60,0.03333333333333333,28005.137301587303
+quiet,failure rate against own past,0.0,60,0.08333333333333333,28005.137301587303
+quiet,"CUSUM, published step",0.0,60,0.1,28005.137301587303
+quiet,"CUSUM, small step",0.0,60,0.1,28005.137301587303
+quiet,"HS19, accounts",0.0,60,0.03333333333333333,28005.137301587303
+quiet,"HS19, browsers",0.0,60,0.08333333333333333,28005.137301587303
+quiet,PROS,0.0,60,0.03333333333333333,28005.137301587303
+quiet,unresolved failures,0.0,60,0.05,28005.137301587303
+quiet,unresolved failures against own past,0.0,60,0.03333333333333333,28005.137301587303
+spread out,failures per address,0.001,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.001,60,0.03333333333333333,28005.137301587303
+spread out,failure rate against own past,0.001,60,0.13333333333333333,28005.137301587303
+spread out,"CUSUM, published step",0.001,60,0.1,28005.137301587303
+spread out,"CUSUM, small step",0.001,60,0.13333333333333333,28005.137301587303
+spread out,"HS19, accounts",0.001,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.001,60,0.1,28005.137301587303
+spread out,PROS,0.001,60,0.03333333333333333,28005.137301587303
+spread out,unresolved failures,0.001,60,0.1,28005.137301587303
+spread out,unresolved failures against own past,0.001,60,0.3,28005.137301587303
+spread out,failures per address,0.002,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.002,60,0.03333333333333333,28005.137301587303
+spread out,failure rate against own past,0.002,60,0.18333333333333332,28005.137301587303
+spread out,"CUSUM, published step",0.002,60,0.1,28005.137301587303
+spread out,"CUSUM, small step",0.002,60,0.13333333333333333,28005.137301587303
+spread out,"HS19, accounts",0.002,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.002,60,0.11666666666666667,28005.137301587303
+spread out,PROS,0.002,60,0.03333333333333333,28005.137301587303
+spread out,unresolved failures,0.002,60,0.23333333333333334,28005.137301587303
+spread out,unresolved failures against own past,0.002,60,0.6833333333333333,28005.137301587303
+spread out,failures per address,0.005,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.005,60,0.03333333333333333,28005.137301587303
+spread out,failure rate against own past,0.005,60,0.48333333333333334,28005.137301587303
+spread out,"CUSUM, published step",0.005,60,0.11666666666666667,28005.137301587303
+spread out,"CUSUM, small step",0.005,60,0.4666666666666667,28005.137301587303
+spread out,"HS19, accounts",0.005,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.005,60,0.13333333333333333,28005.137301587303
+spread out,PROS,0.005,60,0.15,28005.137301587303
+spread out,unresolved failures,0.005,60,0.8166666666666667,28005.137301587303
+spread out,unresolved failures against own past,0.005,60,1.0,28005.137301587303
+spread out,failures per address,0.01,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.01,60,0.11666666666666667,28005.137301587303
+spread out,failure rate against own past,0.01,60,0.8833333333333333,28005.137301587303
+spread out,"CUSUM, published step",0.01,60,0.11666666666666667,28005.137301587303
+spread out,"CUSUM, small step",0.01,60,0.9833333333333333,28005.137301587303
+spread out,"HS19, accounts",0.01,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.01,60,0.36666666666666664,28005.137301587303
+spread out,PROS,0.01,60,0.36666666666666664,28005.137301587303
+spread out,unresolved failures,0.01,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.01,60,1.0,28005.137301587303
+spread out,failures per address,0.015,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.015,60,0.11666666666666667,28005.137301587303
+spread out,failure rate against own past,0.015,60,0.9833333333333333,28005.137301587303
+spread out,"CUSUM, published step",0.015,60,0.23333333333333334,28005.137301587303
+spread out,"CUSUM, small step",0.015,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.015,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.015,60,0.7333333333333333,28005.137301587303
+spread out,PROS,0.015,60,0.5,28005.137301587303
+spread out,unresolved failures,0.015,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.015,60,1.0,28005.137301587303
+spread out,failures per address,0.02,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.02,60,0.16666666666666666,28005.137301587303
+spread out,failure rate against own past,0.02,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.02,60,0.4,28005.137301587303
+spread out,"CUSUM, small step",0.02,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.02,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.02,60,0.95,28005.137301587303
+spread out,PROS,0.02,60,0.6333333333333333,28005.137301587303
+spread out,unresolved failures,0.02,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.02,60,1.0,28005.137301587303
+spread out,failures per address,0.03,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.03,60,0.3,28005.137301587303
+spread out,failure rate against own past,0.03,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.03,60,0.7666666666666667,28005.137301587303
+spread out,"CUSUM, small step",0.03,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.03,60,0.03333333333333333,28005.137301587303
+spread out,"HS19, browsers",0.03,60,1.0,28005.137301587303
+spread out,PROS,0.03,60,0.85,28005.137301587303
+spread out,unresolved failures,0.03,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.03,60,1.0,28005.137301587303
+spread out,failures per address,0.05,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.05,60,0.7333333333333333,28005.137301587303
+spread out,failure rate against own past,0.05,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.05,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.05,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.05,60,0.06666666666666667,28005.137301587303
+spread out,"HS19, browsers",0.05,60,1.0,28005.137301587303
+spread out,PROS,0.05,60,0.9333333333333333,28005.137301587303
+spread out,unresolved failures,0.05,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.05,60,1.0,28005.137301587303
+spread out,failures per address,0.07,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.07,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.07,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.07,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.07,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.07,60,0.18333333333333332,28005.137301587303
+spread out,"HS19, browsers",0.07,60,1.0,28005.137301587303
+spread out,PROS,0.07,60,1.0,28005.137301587303
+spread out,unresolved failures,0.07,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.07,60,1.0,28005.137301587303
+spread out,failures per address,0.1,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.1,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.1,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.1,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.1,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.1,60,0.65,28005.137301587303
+spread out,"HS19, browsers",0.1,60,1.0,28005.137301587303
+spread out,PROS,0.1,60,1.0,28005.137301587303
+spread out,unresolved failures,0.1,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.1,60,1.0,28005.137301587303
+spread out,failures per address,0.15,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.15,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.15,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.15,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.15,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.15,60,1.0,28005.137301587303
+spread out,"HS19, browsers",0.15,60,1.0,28005.137301587303
+spread out,PROS,0.15,60,1.0,28005.137301587303
+spread out,unresolved failures,0.15,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.15,60,1.0,28005.137301587303
+spread out,failures per address,0.2,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.2,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.2,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.2,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.2,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.2,60,1.0,28005.137301587303
+spread out,"HS19, browsers",0.2,60,1.0,28005.137301587303
+spread out,PROS,0.2,60,1.0,28005.137301587303
+spread out,unresolved failures,0.2,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.2,60,1.0,28005.137301587303
+spread out,failures per address,0.3,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.3,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.3,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.3,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.3,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.3,60,1.0,28005.137301587303
+spread out,"HS19, browsers",0.3,60,1.0,28005.137301587303
+spread out,PROS,0.3,60,1.0,28005.137301587303
+spread out,unresolved failures,0.3,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.3,60,1.0,28005.137301587303
+spread out,failures per address,0.5,60,0.016666666666666666,28005.137301587303
+spread out,site failure rate,0.5,60,1.0,28005.137301587303
+spread out,failure rate against own past,0.5,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",0.5,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",0.5,60,1.0,28005.137301587303
+spread out,"HS19, accounts",0.5,60,1.0,28005.137301587303
+spread out,"HS19, browsers",0.5,60,1.0,28005.137301587303
+spread out,PROS,0.5,60,1.0,28005.137301587303
+spread out,unresolved failures,0.5,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,0.5,60,1.0,28005.137301587303
+spread out,failures per address,1.0,60,0.05,28005.137301587303
+spread out,site failure rate,1.0,60,1.0,28005.137301587303
+spread out,failure rate against own past,1.0,60,1.0,28005.137301587303
+spread out,"CUSUM, published step",1.0,60,1.0,28005.137301587303
+spread out,"CUSUM, small step",1.0,60,1.0,28005.137301587303
+spread out,"HS19, accounts",1.0,60,1.0,28005.137301587303
+spread out,"HS19, browsers",1.0,60,1.0,28005.137301587303
+spread out,PROS,1.0,60,1.0,28005.137301587303
+spread out,unresolved failures,1.0,60,1.0,28005.137301587303
+spread out,unresolved failures against own past,1.0,60,1.0,28005.137301587303
+look-alike,failures per address,0.001,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.001,60,0.03333333333333333,28005.137301587303
+look-alike,failure rate against own past,0.001,60,0.13333333333333333,28005.137301587303
+look-alike,"CUSUM, published step",0.001,60,0.1,28005.137301587303
+look-alike,"CUSUM, small step",0.001,60,0.13333333333333333,28005.137301587303
+look-alike,"HS19, accounts",0.001,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.001,60,0.08333333333333333,28005.137301587303
+look-alike,PROS,0.001,60,0.03333333333333333,28005.137301587303
+look-alike,unresolved failures,0.001,60,0.1,28005.137301587303
+look-alike,unresolved failures against own past,0.001,60,0.3,28005.137301587303
+look-alike,failures per address,0.002,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.002,60,0.03333333333333333,28005.137301587303
+look-alike,failure rate against own past,0.002,60,0.18333333333333332,28005.137301587303
+look-alike,"CUSUM, published step",0.002,60,0.08333333333333333,28005.137301587303
+look-alike,"CUSUM, small step",0.002,60,0.13333333333333333,28005.137301587303
+look-alike,"HS19, accounts",0.002,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.002,60,0.08333333333333333,28005.137301587303
+look-alike,PROS,0.002,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.002,60,0.23333333333333334,28005.137301587303
+look-alike,unresolved failures against own past,0.002,60,0.6833333333333333,28005.137301587303
+look-alike,failures per address,0.005,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.005,60,0.03333333333333333,28005.137301587303
+look-alike,failure rate against own past,0.005,60,0.48333333333333334,28005.137301587303
+look-alike,"CUSUM, published step",0.005,60,0.08333333333333333,28005.137301587303
+look-alike,"CUSUM, small step",0.005,60,0.4666666666666667,28005.137301587303
+look-alike,"HS19, accounts",0.005,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.005,60,0.08333333333333333,28005.137301587303
+look-alike,PROS,0.005,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.005,60,0.8166666666666667,28005.137301587303
+look-alike,unresolved failures against own past,0.005,60,1.0,28005.137301587303
+look-alike,failures per address,0.01,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.01,60,0.11666666666666667,28005.137301587303
+look-alike,failure rate against own past,0.01,60,0.8833333333333333,28005.137301587303
+look-alike,"CUSUM, published step",0.01,60,0.15,28005.137301587303
+look-alike,"CUSUM, small step",0.01,60,0.9833333333333333,28005.137301587303
+look-alike,"HS19, accounts",0.01,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.01,60,0.06666666666666667,28005.137301587303
+look-alike,PROS,0.01,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.01,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.01,60,1.0,28005.137301587303
+look-alike,failures per address,0.015,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.015,60,0.11666666666666667,28005.137301587303
+look-alike,failure rate against own past,0.015,60,0.9833333333333333,28005.137301587303
+look-alike,"CUSUM, published step",0.015,60,0.25,28005.137301587303
+look-alike,"CUSUM, small step",0.015,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.015,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.015,60,0.08333333333333333,28005.137301587303
+look-alike,PROS,0.015,60,0.03333333333333333,28005.137301587303
+look-alike,unresolved failures,0.015,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.015,60,1.0,28005.137301587303
+look-alike,failures per address,0.02,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.02,60,0.16666666666666666,28005.137301587303
+look-alike,failure rate against own past,0.02,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.02,60,0.43333333333333335,28005.137301587303
+look-alike,"CUSUM, small step",0.02,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.02,60,0.03333333333333333,28005.137301587303
+look-alike,"HS19, browsers",0.02,60,0.08333333333333333,28005.137301587303
+look-alike,PROS,0.02,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.02,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.02,60,1.0,28005.137301587303
+look-alike,failures per address,0.03,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.03,60,0.3,28005.137301587303
+look-alike,failure rate against own past,0.03,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.03,60,0.8166666666666667,28005.137301587303
+look-alike,"CUSUM, small step",0.03,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.03,60,0.05,28005.137301587303
+look-alike,"HS19, browsers",0.03,60,0.13333333333333333,28005.137301587303
+look-alike,PROS,0.03,60,0.03333333333333333,28005.137301587303
+look-alike,unresolved failures,0.03,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.03,60,1.0,28005.137301587303
+look-alike,failures per address,0.05,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.05,60,0.7333333333333333,28005.137301587303
+look-alike,failure rate against own past,0.05,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.05,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.05,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.05,60,0.06666666666666667,28005.137301587303
+look-alike,"HS19, browsers",0.05,60,0.23333333333333334,28005.137301587303
+look-alike,PROS,0.05,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.05,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.05,60,1.0,28005.137301587303
+look-alike,failures per address,0.07,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.07,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.07,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.07,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.07,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.07,60,0.11666666666666667,28005.137301587303
+look-alike,"HS19, browsers",0.07,60,0.4166666666666667,28005.137301587303
+look-alike,PROS,0.07,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.07,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.07,60,1.0,28005.137301587303
+look-alike,failures per address,0.1,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.1,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.1,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.1,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.1,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.1,60,0.7,28005.137301587303
+look-alike,"HS19, browsers",0.1,60,0.6166666666666667,28005.137301587303
+look-alike,PROS,0.1,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.1,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.1,60,1.0,28005.137301587303
+look-alike,failures per address,0.15,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.15,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.15,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.15,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.15,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.15,60,1.0,28005.137301587303
+look-alike,"HS19, browsers",0.15,60,0.8666666666666667,28005.137301587303
+look-alike,PROS,0.15,60,0.03333333333333333,28005.137301587303
+look-alike,unresolved failures,0.15,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.15,60,1.0,28005.137301587303
+look-alike,failures per address,0.2,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.2,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.2,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.2,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.2,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.2,60,1.0,28005.137301587303
+look-alike,"HS19, browsers",0.2,60,0.95,28005.137301587303
+look-alike,PROS,0.2,60,0.016666666666666666,28005.137301587303
+look-alike,unresolved failures,0.2,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.2,60,1.0,28005.137301587303
+look-alike,failures per address,0.3,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.3,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.3,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.3,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.3,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.3,60,1.0,28005.137301587303
+look-alike,"HS19, browsers",0.3,60,1.0,28005.137301587303
+look-alike,PROS,0.3,60,0.0,28005.137301587303
+look-alike,unresolved failures,0.3,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.3,60,1.0,28005.137301587303
+look-alike,failures per address,0.5,60,0.016666666666666666,28005.137301587303
+look-alike,site failure rate,0.5,60,1.0,28005.137301587303
+look-alike,failure rate against own past,0.5,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",0.5,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",0.5,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",0.5,60,1.0,28005.137301587303
+look-alike,"HS19, browsers",0.5,60,1.0,28005.137301587303
+look-alike,PROS,0.5,60,0.0,28005.137301587303
+look-alike,unresolved failures,0.5,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,0.5,60,1.0,28005.137301587303
+look-alike,failures per address,1.0,60,0.05,28005.137301587303
+look-alike,site failure rate,1.0,60,1.0,28005.137301587303
+look-alike,failure rate against own past,1.0,60,1.0,28005.137301587303
+look-alike,"CUSUM, published step",1.0,60,1.0,28005.137301587303
+look-alike,"CUSUM, small step",1.0,60,1.0,28005.137301587303
+look-alike,"HS19, accounts",1.0,60,1.0,28005.137301587303
+look-alike,"HS19, browsers",1.0,60,1.0,28005.137301587303
+look-alike,PROS,1.0,60,0.0,28005.137301587303
+look-alike,unresolved failures,1.0,60,1.0,28005.137301587303
+look-alike,unresolved failures against own past,1.0,60,1.0,28005.137301587303
+already under way,failures per address,0.001,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.001,60,0.03333333333333333,28005.137301587303
+already under way,failure rate against own past,0.001,60,0.08333333333333333,28005.137301587303
+already under way,"CUSUM, published step",0.001,60,0.1,28005.137301587303
+already under way,"CUSUM, small step",0.001,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.001,60,0.03333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.001,60,0.1,28005.137301587303
+already under way,PROS,0.001,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.001,60,0.1,28005.137301587303
+already under way,unresolved failures against own past,0.001,60,0.0,28005.137301587303
+already under way,failures per address,0.002,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.002,60,0.03333333333333333,28005.137301587303
+already under way,failure rate against own past,0.002,60,0.08333333333333333,28005.137301587303
+already under way,"CUSUM, published step",0.002,60,0.1,28005.137301587303
+already under way,"CUSUM, small step",0.002,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.002,60,0.03333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.002,60,0.11666666666666667,28005.137301587303
+already under way,PROS,0.002,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.002,60,0.23333333333333334,28005.137301587303
+already under way,unresolved failures against own past,0.002,60,0.0,28005.137301587303
+already under way,failures per address,0.005,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.005,60,0.03333333333333333,28005.137301587303
+already under way,failure rate against own past,0.005,60,0.03333333333333333,28005.137301587303
+already under way,"CUSUM, published step",0.005,60,0.08333333333333333,28005.137301587303
+already under way,"CUSUM, small step",0.005,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.005,60,0.03333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.005,60,0.13333333333333333,28005.137301587303
+already under way,PROS,0.005,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.005,60,0.8166666666666667,28005.137301587303
+already under way,unresolved failures against own past,0.005,60,0.0,28005.137301587303
+already under way,failures per address,0.01,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.01,60,0.11666666666666667,28005.137301587303
+already under way,failure rate against own past,0.01,60,0.016666666666666666,28005.137301587303
+already under way,"CUSUM, published step",0.01,60,0.08333333333333333,28005.137301587303
+already under way,"CUSUM, small step",0.01,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.01,60,0.03333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.01,60,0.36666666666666664,28005.137301587303
+already under way,PROS,0.01,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.01,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.01,60,0.0,28005.137301587303
+already under way,failures per address,0.015,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.015,60,0.11666666666666667,28005.137301587303
+already under way,failure rate against own past,0.015,60,0.016666666666666666,28005.137301587303
+already under way,"CUSUM, published step",0.015,60,0.1,28005.137301587303
+already under way,"CUSUM, small step",0.015,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.015,60,0.03333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.015,60,0.7333333333333333,28005.137301587303
+already under way,PROS,0.015,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.015,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.015,60,0.0,28005.137301587303
+already under way,failures per address,0.02,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.02,60,0.16666666666666666,28005.137301587303
+already under way,failure rate against own past,0.02,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.02,60,0.08333333333333333,28005.137301587303
+already under way,"CUSUM, small step",0.02,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, accounts",0.02,60,0.05,28005.137301587303
+already under way,"HS19, browsers",0.02,60,0.95,28005.137301587303
+already under way,PROS,0.02,60,0.016666666666666666,28005.137301587303
+already under way,unresolved failures,0.02,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.02,60,0.0,28005.137301587303
+already under way,failures per address,0.03,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.03,60,0.3,28005.137301587303
+already under way,failure rate against own past,0.03,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.03,60,0.1,28005.137301587303
+already under way,"CUSUM, small step",0.03,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, accounts",0.03,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.03,60,1.0,28005.137301587303
+already under way,PROS,0.03,60,0.11666666666666667,28005.137301587303
+already under way,unresolved failures,0.03,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.03,60,0.0,28005.137301587303
+already under way,failures per address,0.05,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.05,60,0.7333333333333333,28005.137301587303
+already under way,failure rate against own past,0.05,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.05,60,0.15,28005.137301587303
+already under way,"CUSUM, small step",0.05,60,0.1,28005.137301587303
+already under way,"HS19, accounts",0.05,60,0.16666666666666666,28005.137301587303
+already under way,"HS19, browsers",0.05,60,1.0,28005.137301587303
+already under way,PROS,0.05,60,0.6,28005.137301587303
+already under way,unresolved failures,0.05,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.05,60,0.0,28005.137301587303
+already under way,failures per address,0.07,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.07,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.07,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.07,60,0.11666666666666667,28005.137301587303
+already under way,"CUSUM, small step",0.07,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, accounts",0.07,60,0.5333333333333333,28005.137301587303
+already under way,"HS19, browsers",0.07,60,1.0,28005.137301587303
+already under way,PROS,0.07,60,0.85,28005.137301587303
+already under way,unresolved failures,0.07,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.07,60,0.0,28005.137301587303
+already under way,failures per address,0.1,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.1,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.1,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.1,60,0.15,28005.137301587303
+already under way,"CUSUM, small step",0.1,60,0.06666666666666667,28005.137301587303
+already under way,"HS19, accounts",0.1,60,1.0,28005.137301587303
+already under way,"HS19, browsers",0.1,60,1.0,28005.137301587303
+already under way,PROS,0.1,60,0.9166666666666666,28005.137301587303
+already under way,unresolved failures,0.1,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.1,60,0.0,28005.137301587303
+already under way,failures per address,0.15,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.15,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.15,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.15,60,0.15,28005.137301587303
+already under way,"CUSUM, small step",0.15,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, accounts",0.15,60,1.0,28005.137301587303
+already under way,"HS19, browsers",0.15,60,1.0,28005.137301587303
+already under way,PROS,0.15,60,0.9666666666666667,28005.137301587303
+already under way,unresolved failures,0.15,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.15,60,0.0,28005.137301587303
+already under way,failures per address,0.2,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.2,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.2,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.2,60,0.21666666666666667,28005.137301587303
+already under way,"CUSUM, small step",0.2,60,0.08333333333333333,28005.137301587303
+already under way,"HS19, accounts",0.2,60,1.0,28005.137301587303
+already under way,"HS19, browsers",0.2,60,1.0,28005.137301587303
+already under way,PROS,0.2,60,0.9833333333333333,28005.137301587303
+already under way,unresolved failures,0.2,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.2,60,0.0,28005.137301587303
+already under way,failures per address,0.3,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.3,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.3,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.3,60,0.18333333333333332,28005.137301587303
+already under way,"CUSUM, small step",0.3,60,0.05,28005.137301587303
+already under way,"HS19, accounts",0.3,60,1.0,28005.137301587303
+already under way,"HS19, browsers",0.3,60,1.0,28005.137301587303
+already under way,PROS,0.3,60,1.0,28005.137301587303
+already under way,unresolved failures,0.3,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.3,60,0.0,28005.137301587303
+already under way,failures per address,0.5,60,0.016666666666666666,28005.137301587303
+already under way,site failure rate,0.5,60,1.0,28005.137301587303
+already under way,failure rate against own past,0.5,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",0.5,60,0.1,28005.137301587303
+already under way,"CUSUM, small step",0.5,60,0.016666666666666666,28005.137301587303
+already under way,"HS19, accounts",0.5,60,1.0,28005.137301587303
+already under way,"HS19, browsers",0.5,60,1.0,28005.137301587303
+already under way,PROS,0.5,60,1.0,28005.137301587303
+already under way,unresolved failures,0.5,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,0.5,60,0.0,28005.137301587303
+already under way,failures per address,1.0,60,0.05,28005.137301587303
+already under way,site failure rate,1.0,60,1.0,28005.137301587303
+already under way,failure rate against own past,1.0,60,0.0,28005.137301587303
+already under way,"CUSUM, published step",1.0,60,0.05,28005.137301587303
+already under way,"CUSUM, small step",1.0,60,0.0,28005.137301587303
+already under way,"HS19, accounts",1.0,60,1.0,28005.137301587303
+already under way,"HS19, browsers",1.0,60,1.0,28005.137301587303
+already under way,PROS,1.0,60,1.0,28005.137301587303
+already under way,unresolved failures,1.0,60,1.0,28005.137301587303
+already under way,unresolved failures against own past,1.0,60,0.0,28005.137301587303

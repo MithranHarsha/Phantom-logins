@@ -31,6 +31,48 @@ The rest of this file gives each stage's results as they were written, newest fi
 
 ---
 
+## Alarms and repair on the refitted users, 28 December 2026
+
+Stages 3 and 4 again, with simulator B's users refitted to the 33% figure and nothing else changed. Rules were written first (`method.md`).
+
+### Alarms
+Share of 60 sites where a 2% attack was caught within a week:
+
+| Alarm | New: before | New: refit | Under way: before | Under way: refit |
+|---|---|---|---|---|
+| CUSUM, small step | 100% | 100% | 2% | 5% |
+| Failure rate against own past | 98% | 100% | 2% | 3% |
+| **HS19, browsers** | 75% | **90%** | 75% | **90%** |
+| PROS | 68% | 65% | 3% | 7% |
+| HS19, accounts | 5% | 5% | 5% | 5% |
+
+- **The order is the same.** Simple alarms win on new attacks, and HS19 with browsers wins on those already under way.
+- **HS19 with browsers still misses attackers who copy real browsers:** it catches 13% of 2% attacks from them.
+- **False alarms were not exactly matched.** Limits aim at 5% of quiet weeks. On the test sites the rate was 5% to 13%, highest for "own past" (13%), which flatters it. HS19 with browsers was at 8%.
+
+(`refit_s3_alarms_summary.csv`)
+
+### Quiet attacker
+Largest new attack missed at half the sites or more, out of about 28,000 requests a day: 0.2% (56 guesses) for unresolved failures against a fixed limit and 0.5% (140) for the small-step CUSUM, both as before; 1% (280) for HS19 with browsers, down from 1.5%; and 7% (1,960) for HS19 with accounts, as before. (`refit_s4_quiet_summary.csv`)
+
+### The repair
+| True attack ratio, under way | 0% | 1% | 5% | 25% |
+|---|---|---|---|---|
+| HS19, accounts | 1.5% | 1.4% | 3.4% | 16.7% |
+| **Unresolved failures** | **0.5%** | 1.5% | **5.5%** | **25.6%** |
+
+- **It still fails its pass mark.** It won four of the six comparisons, against five before. It now loses at 1%, by about 0.1 points, both for new attacks and those under way. It fails on the other two fits as well.
+- **Our prediction was wrong.** We expected it to miss the "less than half of HS19's false attack" part, because HS19 improved. It passed that part (0.5% against 1.5%), because the refitted users also give up less often.
+- **It is fragile.** If a fifth of devices are not recognised, its false attack is 1.4%, about the same as HS19's. At half, it is 2.8%, clearly worse. If people give up more, it is 1.6% against 2.0%.
+- **The gap to public data is wider.** About 10% of failures are unresolved for the refitted users, against 62% to 65% in the Norwegian data. So these repair numbers are probably too kind.
+
+(`refit_s4_repair_summary.csv`)
+
+### PROS and picking out requests
+Little changed. PROS reports 0.1% with no attack and 9.0% for a true 25%. Flagging 1% of real requests catches 35% of a spread-out 5% attack with PROS and 36% with HS19 odds, and nothing beyond chance if the attacker copies real users. (`refit_s3_share_summary.csv`, `refit_s3_ranking_summary.csv`)
+
+---
+
 ## Herley 2023 with several features, 28 December 2026
 
 Herley (2023) uses HS19's estimate, but takes the best-looking group of any feature instead of one. We ran it as suggested, on browser versions and IP ranges together, using the refitted simulator. 20 sites per cell, 300,000 accounts, rules written first (`method.md`).
@@ -83,7 +125,7 @@ We refitted B to match the 33% as well as the five figures it already matched. S
 - **Shuffling failures between users still removes it:** 0.2% to 0.3% on all three. That is the noise left when differences do not last.
 - **Browsers with devices apart** still do best: 0.6% on all three, with no attack.
 
-**What this does not fix.** The 33% is now fitted, so it is no longer an independent check. Active users still make about 1.3 requests a day, against 2.0 published. One figure cannot tell us which of the three mixes is closest to real people. Stages 3 and 4 used the first version and have not been rerun, so their alarm and repair numbers may shift too.
+**What this does not fix.** The 33% is now fitted, so it is no longer an independent check. Active users still make about 1.3 requests a day, against 2.0 published. One figure cannot tell us which of the three mixes is closest to real people. Stages 3 and 4 used the first version. They were rerun afterwards, in the section above.
 
 (`calibration_never_fail.json`, `refit_summary.csv`, `refit_scale_summary.csv`)
 

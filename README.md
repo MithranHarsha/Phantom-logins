@@ -30,17 +30,17 @@ For example, take a site with no attack where half the logins come from careful 
 
 3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.6%). It misses attackers who copy real users' browsers. Herley's 2023 version, which looks at browsers and IP ranges together, copes better with those attackers but reports a 1.7% attack when there is none.
 
-4. **HS19 is still useful.** Used as an alarm, HS19 with browser groups was the only one of these to do well against an attack that was already going on. Alarms that learn from the past had accepted it as normal. Share of 60 simulated sites where a 2% attack was caught within a week, with about one false alarm per 20 quiet weeks:
+4. **HS19 is still useful.** Used as an alarm, HS19 with browser groups was the only one of these to do well against an attack that was already going on. Alarms that learn from the past had accepted it as normal. Share of 60 simulated sites where a 2% attack was caught within a week, with alarms tuned for about one false alarm per 20 quiet weeks (5% to 13% on the test sites):
 
    | Alarm | New attack | Already going on |
    |---|---|---|
-   | Running total of failures (CUSUM, small step) | 100% | 2% |
-   | Failure rate against the site's own past | 98% | 2% |
-   | HS19, browser groups | 75% | 75% |
-   | PROS (Herley 2022) | 68% | 3% |
+   | Running total of failures (CUSUM, small step) | 100% | 5% |
+   | Failure rate against the site's own past | 100% | 3% |
+   | HS19, browser groups | 90% | 90% |
+   | PROS (Herley 2022) | 65% | 7% |
    | HS19, account groups | 5% | 5% |
 
-5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cut the false attack from 2.4% to 0.9% on the earlier simulator. It failed the test I set for it in advance, and looks weak on public data.
+5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cuts the false attack from 1.5% to 0.5%, but only if the site recognises people's devices. It failed the test I set for it in advance, and looks weak on public data.
 
 6. **Differences between users seem to last.** The false attack depends on this. In a public dataset of 31 million logins, about 80% of the difference seen at one month is still there at nine.
 
@@ -60,7 +60,6 @@ If you want to estimate attacks on a real login page, these results suggest:
 - The false attack is shown in simulation, not on a real site. On the public data nobody knows the true amount of attack traffic.
 - The results depend on differences between users lasting over time. A public dataset suggests they last at least nine months, but its values are synthesized and it covers one service.
 - The size of the false attack depends on how the simulated people behave: 1.3% to 1.7% across three versions that fit the published figures about equally well.
-- Findings 4 and 5 still use the earlier simulator, where 48% of users never fail a login, against 33% in the real data. They have not been rerun.
 - Every version misses one published figure: active users make about 1.3 requests a day, against 2.0.
 - Alarm results depend on how much I assumed failures vary from day to day and from site to site.
 - I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked. Herley's 2023 paper uses the same estimate and already states the assumption it needs. What is new here is measuring what happens when that assumption fails. See [related work](notes/related_work.md).
@@ -74,11 +73,13 @@ uv sync
 uv run pytest
 ```
 
-To rerun every simulation and check the numbers against the saved ones (about 20 minutes on an Apple M4 Pro, several GB of memory):
+To rerun every simulation and check the numbers against the saved ones (about 25 minutes on an Apple M4 Pro, several GB of memory):
 
 ```bash
 ./scripts/reproduce.sh
 ```
+
+`s3_*` and `s4_*` scripts take `--refit` to use the simulator matched to the 33% figure.
 
 Each script writes its numbers to `results/`, along with the command, seeds, versions and commit used. Everything runs offline and no login traffic is sent anywhere.
 
