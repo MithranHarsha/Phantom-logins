@@ -1,0 +1,19 @@
+{
+  "command": "uv run python experiments/several_features.py",
+  "commit": "3000f322714d2b4e67137b9d2f1741d5d04a4848",
+  "uncommitted_code": false,
+  "seeds": [
+    0,
+    19
+  ],
+  "large_site_seeds": [
+    0,
+    9
+  ],
+  "seconds": 44.5,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}

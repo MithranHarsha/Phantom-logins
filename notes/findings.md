@@ -31,6 +31,38 @@ The rest of this file gives each stage's results as they were written, newest fi
 
 ---
 
+## Herley 2023 with several features, 28 December 2026
+
+Herley (2023) uses HS19's estimate, but takes the best-looking group of any feature instead of one. We ran it as suggested, on browser versions and IP ranges together, using the refitted simulator. 20 sites per cell, 300,000 accounts, rules written first (`method.md`).
+
+| Reported, with no attack | One feature: browsers | Browsers and IP ranges | HS19, browsers, devices apart |
+|---|---|---|---|
+| A bit of each (main) | 1.7% | **1.7%** | 0.6% |
+| More alike typing | 1.6% | 1.7% | 0.6% |
+| More even use | 1.8% | 1.8% | 0.6% |
+| Main, 1 million accounts | 1.5% | 1.7% | 0.3% |
+
+- **It is not a lower bound here.** It reports 1.7% when the truth is 0, above the 1% line set beforehand. A bigger site does not fix it.
+- **Several features are only slightly worse than one**, 0.1 to 0.3 points. The rest was there already.
+- **Most of it comes from phones and computers failing at different rates.** Keeping them apart, as HS19 advises and this paper does not, removes about two thirds of it.
+- **It depends heavily on how small a group may be,** which the paper leaves open. Accepting groups with intervals up to 25% raises the false attack to 2.7%, and to 5.0% when password-manager users share office networks. Under the stricter 10% rule those office ranges are mostly too small to count, so they do no harm.
+
+With a real attack:
+
+| True ratio | 1% | 5% | 25% |
+|---|---|---|---|
+| Attacker leaves some groups clean: browsers and IP ranges | 2.8% | 7.0% | 27.9% |
+| The same: HS19, browsers, devices apart | **1.6%** | **5.7%** | **25.7%** |
+| Attacker copies real users: browsers and IP ranges | **1.2%** | **1.7%** | **8.3%** |
+| The same: HS19, browsers, devices apart | 0.7% | 0.8% | 1.1% |
+
+- **Clean groups exist:** HS19 with devices apart is closer at every size.
+- **The attacker copies real users:** using several features is closer at every size, though it still misses most of a large attack. Part of its lead is the same upward error that creates false attacks. Adding HS19's account groups, which is our idea, gets closer still at 25% (16.6%).
+
+**Limits.** In the simulator, browsers and IP ranges are unrelated to failures except through the device, and offices in one case. Real features may be related in more ways, which would raise the false attack. We did not test the paper's ranking of single requests, or a version that keeps devices apart. (`several_summary.csv`, `several_sites.csv`)
+
+---
+
 ## Refit, 28 December 2026
 
 **Why:** 48% of simulator B's users never failed a login, against 33% published. A reviewer said this could exaggerate the false attack. **It did.**

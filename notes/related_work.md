@@ -16,6 +16,7 @@ The closest paper. By one of the HS19 authors, though it does not cite HS19.
 - **It names the assumption.** Within real traffic, `x*` must be independent of the grouping features. It says the two kinds of traffic cannot be separated without labels, then imposes independence to go on.
 - **It does not test what happens when that fails.** Its evaluation uses simulated data where independence is built in, and compares how well requests are ranked, not the estimated attack share. Its stated limits are attack-free groups and small samples.
 - **It says the estimate is a lower bound.** Under its assumption, it is. Our false attack is a case where the assumption fails and the estimate comes out too high.
+- We ran it on browsers and IP ranges together. It reports a 1.7% attack when there is none (`findings.md`).
 - It does not suggest accounts as a grouping feature. It suggests browsers, regions and IP blocks.
 
 ### Bohuk 2024, Cornell PhD thesis, chapter 4

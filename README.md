@@ -28,7 +28,7 @@ For example, take a site with no attack where half the logins come from careful 
 
 2. **Counts alone cannot settle it.** For a site with no attack, you can build one under attack whose success and failure counts have exactly the same distribution. The proof is in [`twins.py`](src/phantom_logins/sim/twins.py), and assumes requests arrive independently.
 
-3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.6%). It misses attackers who copy real users' browsers.
+3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.6%). It misses attackers who copy real users' browsers. Herley's 2023 version, which looks at browsers and IP ranges together, copes better with those attackers but reports a 1.7% attack when there is none.
 
 4. **HS19 is still useful.** Used as an alarm, HS19 with browser groups was the only one of these to do well against an attack that was already going on. Alarms that learn from the past had accepted it as normal. Share of 60 simulated sites where a 2% attack was caught within a week, with about one false alarm per 20 quiet weeks:
 
@@ -86,7 +86,7 @@ Each script writes its numbers to `results/`, along with the command, seeds, ver
 |---|---|---|
 | `e1` to `e5`, `choices` | First simulator: accuracy, user differences, site size, no-attack checks | `e3` about 70 s, the rest under 15 s |
 | `s2_*`, `calibrate_b` | Second simulator, groupings, how long differences last | `s2_recovery` about 3 min, the rest under 1 min |
-| `calibrate_never_fail`, `refit` | Second simulator matched to the 33% figure, main results again | under 2 min each |
+| `calibrate_never_fail`, `refit`, `several_features` | Second simulator matched to the 33% figure, main results again, Herley 2023 | under 2 min each |
 | `s3_*` | Look-alike sites, alarms, picking out attack requests | `s3_alarms` about 2 min, the rest under 30 s |
 | `s4_*`, `rba_load` | Repair, quiet attacker, public data | under 2 min each |
 
