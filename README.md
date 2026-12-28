@@ -63,7 +63,7 @@ If you want to estimate attacks on a real login page, these results suggest:
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/) and Python 3.14.
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer. The saved results were made with 3.14.
 
 ```bash
 uv sync

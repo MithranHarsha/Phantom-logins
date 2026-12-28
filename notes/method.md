@@ -4,7 +4,14 @@ Written 26 December 2026, during Stage 0. Each method is described from its pape
 
 Notation: `L` successful logins, `F` failed logins, `p` legitimate failure rate, `c = p/(1-p)`, `k` a group of traffic.
 
-## Predictions, written before the study
+## Predictions, written after a small pilot and before the main study
+
+Written on 26 December 2026 at 14:08 (India time), before the first study code was committed at 14:34. Two cautions:
+
+- **H1 was not a blind guess.** The pilot in `pilot/` had already shown false attacks.
+- **The time comes from our own working records.** This table was added to the public history later, so a reader cannot confirm the date from the commits.
+
+The wording of the predictions has not changed since.
 
 | | Prediction | Wrong if |
 |---|---|---|
@@ -155,6 +162,16 @@ Tuned to university 1 in Gossamer, without running any detection method. Figures
 The first miss matters: B has too many users who never fail, which could exaggerate the effect. We therefore also run B with fewer saved passwords.
 
 Gossamer's session figures are not used. Its average of 2.25 attempts per session cannot be squared with 5% of requests failing if a success ends a session.
+
+## Simulator B refitted to the 33% figure
+
+**28 December 2026, written before HS19 was run on these versions.** A reviewer pointed out that B's biggest miss, 48% of users never failing against 33% published, could exaggerate the false attack.
+
+- `experiments/calibrate_never_fail.py` fits B to the 33% as well as the other five figures. It runs no detection method. The 33% is therefore no longer an independent check.
+- In trial runs, removing saved passwords was not enough on its own, so people also have to be more alike in typing or in how often they log in. Being more alike could shrink the false attack.
+- Several mixes fit equally well, so we fit three. **"A bit of each" is the main one**, because it needs no extreme setting. The other two show how much the choice matters.
+- `experiments/refit.py` then reruns the main results on all three: true ratios from 0% to 25% for every grouping, the shuffle check, and 1 million accounts.
+- H1's rule is unchanged: it fails if account groups report under 1% with no attack. All three results are reported whatever they show.
 
 ## Stage 3 rules, written 26 December 2026 before any scoring
 

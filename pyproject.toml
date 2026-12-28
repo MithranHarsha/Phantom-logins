@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Do label-free methods measure login attacks, or mistake differences between users for one?"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.12"
 dependencies = ["numpy", "scipy", "pandas", "matplotlib"]
 
 [dependency-groups]
