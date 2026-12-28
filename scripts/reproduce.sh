@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rerun every simulated experiment and compare the numbers with the saved ones.
-# About 15 minutes on an Apple M4 Pro, and several GB of memory.
+# About 20 minutes on an Apple M4 Pro, and several GB of memory.
 # Also runs the public data scripts if data/rba/rba-dataset.zip is there.
 set -eu
 cd "$(dirname "$0")/.."

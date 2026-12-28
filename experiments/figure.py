@@ -27,13 +27,13 @@ def main():
     fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.9), gridspec_kw={"width_ratios": [1, 1.1], "wspace": 0.42})
     fig.subplots_adjust(left=0.07, right=0.97, top=0.76, bottom=0.14)
 
-    d = pd.read_csv(RESULTS / "s2_recovery_b_summary.csv")
-    d = d[(d.users == "calibrated") & (d.ranking_days == 28) & (d.grouping == "account") & (d.true < 0.11)]
+    d = pd.read_csv(RESULTS / "refit_summary.csv")
+    d = d[(d.people == "a bit of each") & (d.null == "none") & (d.grouping == "account") & (d.true < 0.11)]
     x, y = d.true * 100, d.reported * 100
     a.plot([0, 10], [0, 10], color=TRUE, lw=2, ls=(0, (4, 3)))
     a.plot(x, y, color=REPORTED, lw=2, marker="o", ms=8, mec="white", mew=1.5, clip_on=False, zorder=3)
     a.annotate("Correct answer", (7.3, 7.3), (4.1, 8.6), fontsize=10.5, arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.8})
-    a.annotate("Method's report", (8, (y.iloc[-1] + y.iloc[-2]) / 2 + 0.35), (7.0, 3.6), fontsize=10.5, arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.8})
+    a.annotate("Method's report", (8, (y.iloc[-1] + y.iloc[-2]) / 2 + 0.35), (7.0, 2.4), fontsize=10.5, arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.8})
     a.annotate(f"Reports {y.iloc[0]:.1f}%\nwhen there is no attack", (0, y.iloc[0]), (0.35, 5.5), fontsize=10.5, fontweight="bold",
                arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.8})
     a.set(xlim=(0, 10.3), ylim=(0, 10.3), xticks=range(0, 11, 2), yticks=range(0, 11, 2))

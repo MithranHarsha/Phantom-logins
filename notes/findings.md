@@ -8,9 +8,9 @@
 
 | | Prediction | Result | Evidence |
 |---|---|---|---|
-| H1 | HS19 with account groups reports an attack when there is none | Supported on both simulators: 5.6% on the first, whose users log in too often, and 2.3% on the second, better calibrated one | Stages 1 and 2 |
-| H2 | More users do not fix it | Supported: 2.0% at 3 million accounts | Stages 1 and 2 |
-| H3 | Shuffling failures between users removes it | Supported on both simulators (0.3% each). So it comes from lasting differences, which public data suggests are real | Stages 1, 2 and 4 |
+| H1 | HS19 with account groups reports an attack when there is none | Supported on both simulators: 5.6% on the first, whose users log in too often, and 1.4% on the second once it matches published figures (2.3% before that) | Stages 1 and 2, refit |
+| H2 | More users do not fix it | Supported: 1.3% at 1 million accounts after the refit, and 2.0% at 3 million before it | Stages 1 and 2, refit |
+| H3 | Shuffling failures between users removes it | Supported on both simulators (0.3% each, 0.2% after the refit). So it comes from lasting differences, which public data suggests are real | Stages 1, 2 and 4, refit |
 | H4 | IP and browser groups suffer less | Mixed: browsers yes, with devices apart; IP ranges not reliably | Stage 2 |
 | H5 | Counts alone cannot separate the two | Proved, for requests that arrive independently | Stage 3 |
 
@@ -28,6 +28,32 @@ Three results went against us:
 - **That nobody has shown this before.** We found no published test of HS19 against known truth, but Google Scholar was not checked and Herley's 2023 follow-up has not been read.
 
 The rest of this file gives each stage's results as they were written, newest first.
+
+---
+
+## Refit, 28 December 2026
+
+**Why:** 48% of simulator B's users never failed a login, against 33% published. A reviewer said this could exaggerate the false attack. **It did.**
+
+We refitted B to match the 33% as well as the five figures it already matched. Several mixes of habits fit equally well, so we ran three. "A bit of each" was named the main one before HS19 was run on any (see `method.md`). 20 sites per cell, 300,000 accounts, account groups:
+
+| True attack ratio | 0% | 1% | 5% | 10% | 25% |
+|---|---|---|---|---|---|
+| First version, for comparison | 2.3% | 2.3% | 4.6% | 8.0% | 18.4% |
+| **A bit of each (main)** | **1.4%** | **1.4%** | **3.3%** | **5.9%** | **16.7%** |
+| More alike typing | 1.3% | 1.8% | 4.6% | 7.7% | 18.4% |
+| More even use | 1.7% | 1.6% | 3.4% | 5.3% | 17.0% |
+
+- **The false attack is smaller, but still there.** All three stay above the 1% set for H1, though not by much.
+- **No attack and a 1% attack still look the same** on the main version. On "more alike typing" they differ slightly.
+- **Real attacks are understated more** on the main version: a true 10% is reported as 5.9%, against 8.0% before.
+- **A bigger site does not fix it.** At 1 million accounts: 1.3%, 1.2% and 1.5%, in the order above (10 sites each).
+- **Shuffling failures between users still removes it:** 0.2% to 0.3% on all three. That is the noise left when differences do not last.
+- **Browsers with devices apart** still do best: 0.6% on all three, with no attack.
+
+**What this does not fix.** The 33% is now fitted, so it is no longer an independent check. Active users still make about 1.3 requests a day, against 2.0 published. One figure cannot tell us which of the three mixes is closest to real people. Stages 3 and 4 used the first version and have not been rerun, so their alarm and repair numbers may shift too.
+
+(`calibration_never_fail.json`, `refit_summary.csv`, `refit_scale_summary.csv`)
 
 ---
 

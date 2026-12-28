@@ -159,7 +159,7 @@ Tuned to university 1 in Gossamer, without running any detection method. Figures
 | Requests per active user-day | **1.3** | **2.0** | Held back, missed |
 | Per-user failure rate: mean, best 10%, worst 10% | 6.0%, 0%, 18% | 8%, 0.4%, 20% | Held back, different university |
 
-The first miss matters: B has too many users who never fail, which could exaggerate the effect. We therefore also run B with fewer saved passwords.
+The first miss matters: B has too many users who never fail, which could exaggerate the effect. We first ran B with fewer saved passwords, then refitted it (see "Simulator B refitted to the 33% figure" below).
 
 Gossamer's session figures are not used. Its average of 2.25 attempts per session cannot be squared with 5% of requests failing if a success ends a session.
 

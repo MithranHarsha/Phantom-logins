@@ -1,8 +1,9 @@
 """Tune simulator B so that 33% of users never fail, as published. Runs no detection method.
 
-In trial runs, removing saved passwords was not enough on its own. People must also be more alike in typing or in how often they log in. There are several ways to get there, so
-we fit three to the same six figures. "a bit of each" was chosen as the main version, because
-it needs no extreme setting, before HS19 was run on any of them.
+In trial runs, removing saved passwords was not enough on its own. People must also be more
+alike in typing or in how often they log in. There are several ways to get there, so we fit
+three to the same six figures. "a bit of each" was chosen as the main version, because it
+needs no extreme setting, before HS19 was run on any of them.
 """
 
 import json
@@ -30,7 +31,7 @@ def habits(saved, alike, activity_shape, saved_mobile=0.8):
             "typo_spread": 0.8 * alike, "forget_spread": 0.8 * alike, "activity_shape": activity_shape}
 
 
-ROUTES = {  # s from 0 to 1 is found by bisection; a larger s means fewer people who never fail
+ROUTES = {  # s, from 0 to 1, is found by bisection. Larger means fewer people never fail
     "a bit of each": lambda s: habits(0.5, 1 - s, 2.0, saved_mobile=0.4),
     "more alike typing": lambda s: habits(0.0, 1 - s, 1.0),
     "more even use": lambda s: habits(0.0, 1.0, 1 / (1 - 0.95 * s)),

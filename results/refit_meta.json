@@ -1,0 +1,15 @@
+{
+  "command": "uv run python experiments/refit.py",
+  "commit": "b0b8ad689af09c24755830af777a63055a87b647",
+  "uncommitted_code": false,
+  "seeds": [
+    0,
+    19
+  ],
+  "seconds": 72.9,
+  "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+}

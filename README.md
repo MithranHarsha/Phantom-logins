@@ -4,7 +4,7 @@
 
 **Can you measure how much login traffic is an attack without knowing which logins are attacks? Or do you end up counting forgetful users as attackers?**
 
-![Left: the 2019 method reports a 2.3% attack when there is none. Right: three simulated sites with true attack ratios of 0%, 3.5% and 6.7% all get the same report, 4.2%.](figures/main.png)
+![Left: the 2019 method reports a 1.4% attack when there is none. Right: three simulated sites with true attack ratios of 0%, 3.5% and 6.7% all get the same report, 4.2%.](figures/main.png)
 
 This project tests published methods that claim to do it, mainly Herley and Schechter (NDSS 2019), called HS19 below. Real sites never know the true answer, so I simulate login sites where it is known, run each method without showing it the answer, and compare.
 
@@ -20,13 +20,15 @@ For example, take a site with no attack where half the logins come from careful 
 
    | True attack ratio | 0% | 1% | 5% | 10% | 25% |
    |---|---|---|---|---|---|
-   | Reported | 2.3% | 2.3% | 4.6% | 8.0% | 18.4% |
+   | Reported | 1.4% | 1.4% | 3.3% | 5.9% | 16.7% |
 
-   Attack requests per legitimate request, 300,000 accounts, average of 20 simulated sites. A bigger site does not fix it: still 2.0% at 3 million accounts.
+   Attack requests per legitimate request, 300,000 accounts, average of 20 simulated sites. A bigger site does not fix it: still 1.3% at 1 million accounts.
+
+   These come from a simulator matched to published figures, including the 33% of users who never fail a login. Two other ways of matching them give 1.3% and 1.7%. An earlier version had too many people who never fail, and gave 2.3%.
 
 2. **Counts alone cannot settle it.** For a site with no attack, you can build one under attack whose success and failure counts have exactly the same distribution. The proof is in [`twins.py`](src/phantom_logins/sim/twins.py), and assumes requests arrive independently.
 
-3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.7%). It misses attackers who copy real users' browsers.
+3. **The grouping matters.** Grouping by browser, with phones and computers kept apart, mostly avoids the problem (0.6%). It misses attackers who copy real users' browsers.
 
 4. **HS19 is still useful.** Used as an alarm, HS19 with browser groups was the only one of these to do well against an attack that was already going on. Alarms that learn from the past had accepted it as normal. Share of 60 simulated sites where a 2% attack was caught within a week, with about one false alarm per 20 quiet weeks:
 
@@ -38,7 +40,7 @@ For example, take a site with no attack where half the logins come from careful 
    | PROS (Herley 2022) | 68% | 3% |
    | HS19, account groups | 5% | 5% |
 
-5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cuts the false attack to 0.9%. It failed the test I set for it in advance, and looks weak on public data.
+5. **My own fix is only partial.** Counting failures that no success follows, from the same person and device, cut the false attack from 2.4% to 0.9% on the earlier simulator. It failed the test I set for it in advance, and looks weak on public data.
 
 6. **Differences between users seem to last.** The false attack depends on this. In a public dataset of 31 million logins, about 80% of the difference seen at one month is still there at nine.
 
@@ -57,7 +59,9 @@ If you want to estimate attacks on a real login page, these results suggest:
 
 - The false attack is shown in simulation, not on a real site. On the public data nobody knows the true amount of attack traffic.
 - The results depend on differences between users lasting over time. A public dataset suggests they last at least nine months, but its values are synthesized and it covers one service.
-- The simulator misses some published figures. For example, 48% of its users never fail a login, against 33% in the real data.
+- The size of the false attack depends on how the simulated people behave: 1.3% to 1.7% across three versions that fit the published figures about equally well.
+- Findings 4 and 5 still use the earlier simulator, where 48% of users never fail a login, against 33% in the real data. They have not been rerun.
+- Every version misses one published figure: active users make about 1.3 requests a day, against 2.0.
 - Alarm results depend on how much I assumed failures vary from day to day and from site to site.
 - I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked, and Herley's 2023 follow-up paper has not been read yet.
 
@@ -70,7 +74,7 @@ uv sync
 uv run pytest
 ```
 
-To rerun every simulation and check the numbers against the saved ones (about 15 minutes on an Apple M4 Pro, several GB of memory):
+To rerun every simulation and check the numbers against the saved ones (about 20 minutes on an Apple M4 Pro, several GB of memory):
 
 ```bash
 ./scripts/reproduce.sh
@@ -82,6 +86,7 @@ Each script writes its numbers to `results/`, along with the command, seeds, ver
 |---|---|---|
 | `e1` to `e5`, `choices` | First simulator: accuracy, user differences, site size, no-attack checks | `e3` about 70 s, the rest under 15 s |
 | `s2_*`, `calibrate_b` | Second simulator, groupings, how long differences last | `s2_recovery` about 3 min, the rest under 1 min |
+| `calibrate_never_fail`, `refit` | Second simulator matched to the 33% figure, main results again | under 2 min each |
 | `s3_*` | Look-alike sites, alarms, picking out attack requests | `s3_alarms` about 2 min, the rest under 30 s |
 | `s4_*`, `rba_load` | Repair, quiet attacker, public data | under 2 min each |
 
