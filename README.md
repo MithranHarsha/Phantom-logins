@@ -63,7 +63,7 @@ If you want to estimate attacks on a real login page, these results suggest:
 - Findings 4 and 5 still use the earlier simulator, where 48% of users never fail a login, against 33% in the real data. They have not been rerun.
 - Every version misses one published figure: active users make about 1.3 requests a day, against 2.0.
 - Alarm results depend on how much I assumed failures vary from day to day and from site to site.
-- I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked, and Herley's 2023 follow-up paper has not been read yet.
+- I found no earlier test of HS19 against known truth, but the search was not complete: Google Scholar was not checked. Herley's 2023 paper uses the same estimate and already states the assumption it needs. What is new here is measuring what happens when that assumption fails. See [related work](notes/related_work.md).
 
 ## Run it
 
@@ -118,6 +118,7 @@ Code and notes are under the [MIT licence](LICENSE). The public dataset is not i
 
 - Herley and Schechter, [Distinguishing Attacks from Legitimate Authentication Traffic at Scale](https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_06A-2_Herley_paper.pdf), NDSS 2019
 - Herley, [Automated Detection of Automated Traffic](https://www.usenix.org/system/files/sec22-herley.pdf), USENIX Security 2022
+- Herley, [Approximating Naive Bayes on Unlabelled Categorical Data](https://openreview.net/forum?id=KpElM2S9pw), TMLR 2023
 - Javed and Paxson, [Detecting Stealthy, Distributed SSH Brute-Forcing](https://www.icir.org/vern/papers/dist-ssh-det.ccs13.pdf), CCS 2013
 - Bohuk et al., [Gossamer](https://www.cs.cornell.edu/~marina/Gossamer.pdf), USENIX Security 2022
 - Wiefling et al., [Pump Up Password Security!](https://arxiv.org/abs/2206.15139), 2022, for the public dataset

@@ -1,12 +1,22 @@
 # Related work and novelty check
 
-Checked 26 December 2026.
+Checked 26 December 2026. Herley 2023 read and added on 28 December 2026.
 
 ## What is new here
 
 > Herley and Schechter (2019) proposed estimating login attack traffic without labels, by treating the group with the lowest failure rate as attack-free. We found no published test of that estimate against known truth. We test it, and ask whether lasting differences between legitimate users make it report attacks that are not there.
 
+Two things are **not** new here, because Herley (2023) already states them: that the method depends on legitimate failure rates being the same in every group, and that without labels or that assumption the two kinds of traffic cannot be separated. What we add is what happens when the assumption fails: how large the error is, which groupings cause it, and a proof that counts alone cannot reveal it.
+
 ## Closest work
+
+### Herley 2023, Approximating Naive Bayes on Unlabelled Categorical Data
+The closest paper. By one of the HS19 authors, though it does not cite HS19.
+- **It uses the same estimate.** Its bot share is `1 - P(x*) / max P(x*|group)`, where `x*` is an attribute more common in real traffic. With `x*` as "login succeeded", its own password example, this equals the HS19 attack share for the same groups. The difference is that it takes the maximum over every group of every feature.
+- **It names the assumption.** Within real traffic, `x*` must be independent of the grouping features. It says the two kinds of traffic cannot be separated without labels, then imposes independence to go on.
+- **It does not test what happens when that fails.** Its evaluation uses simulated data where independence is built in, and compares how well requests are ranked, not the estimated attack share. Its stated limits are attack-free groups and small samples.
+- **It says the estimate is a lower bound.** Under its assumption, it is. Our false attack is a case where the assumption fails and the estimate comes out too high.
+- It does not suggest accounts as a grouping feature. It suggests browsers, regions and IP blocks.
 
 ### Bohuk 2024, Cornell PhD thesis, chapter 4
 Tests thresholds, WhoAreYou, StopGuessing and three new detectors on 34M real logins, and shows attackers can evade the new ones.
@@ -34,10 +44,12 @@ Real login data and offline attack clustering. The data is not public.
 | HS19 | 15 | Read the available citing sentences and titles. They describe or borrow from it. None appears to test it |
 | Araña | 11 | Titles only. None looks like a test of HS19 |
 | Gossamer | 7 | Titles only. None looks like a test of HS19 |
+| Herley 2023 | 0 | OpenAlex lists no citing papers |
+
+OpenAlex also lists 15 papers citing HS19. Titles only, and none looks like a test of it.
 
 A web search for public code implementing HS19 found none.
 
 ## Limits of this check
-- The lists come from Semantic Scholar and look incomplete. **Google Scholar has not been checked.**
+- The lists come from Semantic Scholar and OpenAlex, and look incomplete. **Google Scholar has not been checked.**
 - Work that criticises the method without citing it could be missed.
-- Herley 2023 is unread. It is a follow-up by the same author and could discuss this weakness.

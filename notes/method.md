@@ -111,9 +111,11 @@ Cutoffs are also tuned to match the shared false-alarm rate.
 
 HS19 with the true `p` in place of the estimate. It shows how much error comes from estimating `c`. It is a benchmark, not a usable method.
 
-## 6. Not specified
+## 6. Herley 2023 (read in full, not run separately)
 
-**Herley 2023** (*Approximating Naive Bayes on Unlabelled Categorical Data*). The only full copy we found is behind a human-verification page, so it is unread and **left out** unless we get the PDF.
+*Approximating Naive Bayes on Unlabelled Categorical Data*. With "login succeeded" as its signal and the same groups, its bot share is `1 - s/max s(k)`, where `s` is the success rate. HS19's ratio is `max s(k)/s - 1`, so the two are the same number written differently, and our HS19 results apply to both.
+
+It takes the maximum over every group of every feature at once, which we have not tested. Adding a feature that is related to failures could only raise the estimate.
 
 ## Change log
 Any change made after seeing results goes here, with its date and reason.
