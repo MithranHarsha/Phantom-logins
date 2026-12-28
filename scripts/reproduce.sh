@@ -14,6 +14,10 @@ for name in calibrate_b calibrate_never_fail refit several_features e1_recovery 
     uv run python "experiments/$name.py" > /dev/null
 done
 uv run python experiments/s4_repair.py --design > /dev/null
+for name in s3_tune_pros s3_alarms s3_requests s4_repair s4_quiet; do
+    echo "running $name on refitted users"
+    uv run python "experiments/$name.py" --refit > /dev/null
+done
 
 if [ -f data/rba/rba-dataset.zip ]; then
     for name in rba_load s4_public s4_public_checks; do

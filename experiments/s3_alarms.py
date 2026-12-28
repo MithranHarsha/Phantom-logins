@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from common import RESULTS
 from meta import save_meta
+from people import MAIN, PREFIX
 
 from phantom_logins.methods.alarms import ALARMS
 from phantom_logins.sim.stream import Attack, Stream, StreamConfig
@@ -40,7 +41,7 @@ def learn(stream, attack=None):
 
 def one(job):
     seed, wobble, spread = job
-    s = Stream(StreamConfig(days=LEARN + WATCH, wobble=wobble, site_spread=spread), seed)
+    s = Stream(StreamConfig(days=LEARN + WATCH, behaviour=MAIN, wobble=wobble, site_spread=spread), seed)
     quiet = learn(s)
     runs = [("quiet", 0.0, week(s, quiet))]
     if seed in TEST:
@@ -74,10 +75,12 @@ def evaluate(d, method, wobble, spread, threshold, label):
 
 if __name__ == "__main__":
     conditions = [(0.1, 0.3), (0.1, 0.0), (0.0, 0.0), (0.2, 0.0)]
+    if PREFIX:
+        conditions = conditions[:1]  # the main comparison only
     jobs = [(s, w, x) for w, x in conditions for s in [*TUNING, *TEST]]
-    with save_meta("s3_alarms", {"tuning": [1000, 1199], "test": [0, 59]}), ProcessPoolExecutor(8) as pool:
+    with save_meta(f"{PREFIX}s3_alarms", {"tuning": [1000, 1199], "test": [0, 59]}), ProcessPoolExecutor(8) as pool:
         d = pd.DataFrame([r for x in pool.map(one, jobs, chunksize=2) for r in x])
-        d.round(6).to_csv(RESULTS / "s3_alarms_sites.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+        d.round(6).to_csv(RESULTS / f"{PREFIX}s3_alarms_sites.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
         rows = []
         for w, sp in conditions:
             for m in ALARMS:
@@ -87,7 +90,7 @@ if __name__ == "__main__":
                 for label, x in PUBLISHED.get(m, {}).items():
                     rows += evaluate(d, m, w, sp, x, label)
         out = pd.DataFrame(rows)
-        out.to_csv(RESULTS / "s3_alarms_summary.csv", index=False)
+        out.to_csv(RESULTS / f"{PREFIX}s3_alarms_summary.csv", index=False)
     m = out[out.threshold_rule == "matched"]
     for w, sp in conditions[:2]:
         x = m[(m.wobble == w) & (m.spread == sp)]

@@ -188,6 +188,14 @@ Section 6 says the paper's estimate equals HS19's when both use the same groups.
 - **What could count in its favour:** a smaller average error than HS19 with browsers, devices apart, at 1%, 5% or 25%.
 - **Not tested:** its ranking of single requests, or handling devices apart, which this paper does not suggest.
 
+## Rerunning Stages 3 and 4 on the refitted users, rules written 28 December 2026 before any run
+
+- **Only the users change,** to "a bit of each". Methods, seeds, attacks, false-alarm matching and pass marks stay as they were. Alarm limits are learned again from quiet sites with the new users, by the same rule.
+- **Alarms:** the main comparison only, where sites differ. The look-alike sites need no rerun, as they do not use simulator B.
+- **PROS cutoff:** chosen again by its original rule on quiet sites.
+- **Repair:** same pass mark. With no attack it must report less than half of what HS19 reports, and be closer than HS19 at 1%, 5% and 25%, for new attacks and those under way. The other two fits are run as well. **We expect it to do worse on the first part,** because HS19's own false attack is now smaller.
+- The first version's results are kept, and both are reported.
+
 ## Stage 3 rules, written 26 December 2026 before any scoring
 
 **Look-alike sites (E6).** The construction and its proof are in `src/phantom_logins/sim/twins.py`. H5 fails if any count-only estimator separates the twins.

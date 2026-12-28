@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from common import RESULTS
 from meta import save_meta
+from people import MAIN, PREFIX
 
 from phantom_logins.methods.alarms import ALARMS
 from phantom_logins.methods.repairs import REPAIR_ALARMS
@@ -35,7 +36,7 @@ def peak(s, learned, attack=None):
 
 
 def one(seed):
-    s = Stream(StreamConfig(days=LEARN + WATCH, site_spread=0.3), seed)
+    s = Stream(StreamConfig(days=LEARN + WATCH, behaviour=MAIN, site_spread=0.3), seed)
     clean = learn(s)
     runs = [("quiet", 0.0, peak(s, clean))]
     if seed in TEST:
@@ -48,7 +49,7 @@ def one(seed):
 
 
 if __name__ == "__main__":
-    with save_meta("s4_quiet", {"tuning": [1000, 1199], "test": [9000, 9059]}), ProcessPoolExecutor(6) as pool:
+    with save_meta(f"{PREFIX}s4_quiet", {"tuning": [1000, 1199], "test": [9000, 9059]}), ProcessPoolExecutor(6) as pool:
         d = pd.DataFrame([r for x in pool.map(one, [*TEST, *TUNING]) for r in x])
         tuning = d[d.seed.isin(TUNING)]
         limit = tuning.groupby("method").peak.quantile(0.95, interpolation="higher")
@@ -56,7 +57,7 @@ if __name__ == "__main__":
         test["caught"] = test.peak > test.method.map(limit)
         s = test.groupby(["kind", "method", "ratio"], sort=False).agg(
             sites=("seed", "size"), caught=("caught", "mean"), requests=("requests", "mean")).reset_index()
-        s.to_csv(RESULTS / "s4_quiet_caught.csv", index=False)
+        s.to_csv(RESULTS / f"{PREFIX}s4_quiet_caught.csv", index=False)
         rows = []
         for (kind, m), g in s[s.kind != "quiet"].groupby(["kind", "method"], sort=False):
             missed = g[g.caught <= 0.5].ratio
@@ -65,7 +66,7 @@ if __name__ == "__main__":
                          "guesses_per_day": r * g.requests.mean(), "takeovers_per_week": r * g.requests.mean() * 7 * 0.001,
                          "never_caught_in_range": r == max(RATIOS)})
         q = pd.DataFrame(rows)
-        q.to_csv(RESULTS / "s4_quiet_summary.csv", index=False)
+        q.to_csv(RESULTS / f"{PREFIX}s4_quiet_summary.csv", index=False)
     print("quiet weeks with an alarm:\n", (s[s.kind == "quiet"].set_index("method").caught * 100).round(0).to_string())
     print((q.pivot_table(index="method", columns="kind", values="largest_missed_ratio", sort=False) * 100).to_string())
     print("requests a day", round(s.requests.mean()))
