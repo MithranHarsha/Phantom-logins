@@ -1,0 +1,86 @@
+{
+  "a bit of each": {
+    "settings": {
+      "manager": 0.125,
+      "saved_desktop": 0.075,
+      "saved_mobile": 0.4,
+      "stale_app": 0.015,
+      "forget_per_day": 0.001,
+      "typo_spread": 0.55469,
+      "forget_spread": 0.55469,
+      "activity_shape": 2.0,
+      "sessions_per_day": 0.26606,
+      "typo": 0.04045,
+      "mobile_typo_factor": 0.93408,
+      "mobile_share": 0.31278
+    },
+    "simulated": {
+      "requests per user per day": 0.2800120804694855,
+      "share of requests failing": 0.0503219689645274,
+      "share of requests from mobile": 0.3093018144646537,
+      "mobile failure rate": 0.04072084172135199,
+      "desktop failure rate": 0.05462145336945379,
+      "users with no failures in 212 days": 0.32901975846993303,
+      "mean requests per active user-day": 1.264527320034692
+    }
+  },
+  "more alike typing": {
+    "settings": {
+      "manager": 0.0,
+      "saved_desktop": 0.0,
+      "saved_mobile": 0.8,
+      "stale_app": 0.015,
+      "forget_per_day": 0.001,
+      "typo_spread": 0.39844,
+      "forget_spread": 0.39844,
+      "activity_shape": 1.0,
+      "sessions_per_day": 0.2658,
+      "typo": 0.03285,
+      "mobile_typo_factor": 3.4453,
+      "mobile_share": 0.31072
+    },
+    "simulated": {
+      "requests per user per day": 0.2783449096960694,
+      "share of requests failing": 0.0498901160456,
+      "share of requests from mobile": 0.30795170592796,
+      "mobile failure rate": 0.040352193948784996,
+      "desktop failure rate": 0.05413435652113018,
+      "users with no failures in 212 days": 0.3339403269723464,
+      "mean requests per active user-day": 1.3317426273458446
+    }
+  },
+  "more even use": {
+    "settings": {
+      "manager": 0.0,
+      "saved_desktop": 0.0,
+      "saved_mobile": 0.8,
+      "stale_app": 0.015,
+      "forget_per_day": 0.001,
+      "typo_spread": 0.8,
+      "forget_spread": 0.8,
+      "activity_shape": 3.45596,
+      "sessions_per_day": 0.26574,
+      "typo": 0.02098,
+      "mobile_typo_factor": 3.29799,
+      "mobile_share": 0.31413
+    },
+    "simulated": {
+      "requests per user per day": 0.2792155048904031,
+      "share of requests failing": 0.04966852203862472,
+      "share of requests from mobile": 0.31131503727959753,
+      "mobile failure rate": 0.03915389197326237,
+      "desktop failure rate": 0.0544215842194065,
+      "users with no failures in 212 days": 0.33549759129934453,
+      "mean requests per active user-day": 1.2349686280322119
+    }
+  },
+  "published": {
+    "requests per user per day": 0.278,
+    "share of requests failing": 0.0501,
+    "share of requests from mobile": 0.31,
+    "mobile failure rate": 0.0402,
+    "desktop failure rate": 0.0545,
+    "users with no failures in 212 days": 0.3321,
+    "mean requests per active user-day": 1.99
+  }
+}
