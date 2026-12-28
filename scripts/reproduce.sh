@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 uv sync --quiet
 uv run pytest -q
 
-for name in calibrate_b calibrate_never_fail refit e1_recovery e2_variation e3_scale e5_nulls choices \
+for name in calibrate_b calibrate_never_fail refit several_features e1_recovery e2_variation e3_scale e5_nulls choices \
     s2_recovery s2_groupings s2_scale s2_causes s2_persistence s2_temporary \
     s3_tune_pros s3_twins s3_alarms s3_requests s4_repair s4_quiet; do
     echo "running $name"

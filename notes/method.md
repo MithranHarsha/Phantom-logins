@@ -111,11 +111,11 @@ Cutoffs are also tuned to match the shared false-alarm rate.
 
 HS19 with the true `p` in place of the estimate. It shows how much error comes from estimating `c`. It is a benchmark, not a usable method.
 
-## 6. Herley 2023 (read in full, not run separately)
+## 6. Herley 2023 (read in full)
 
 *Approximating Naive Bayes on Unlabelled Categorical Data*. With "login succeeded" as its signal and the same groups, its bot share is `1 - s/max s(k)`, where `s` is the success rate. HS19's ratio is `max s(k)/s - 1`, so the two are the same number written differently, and our HS19 results apply to both.
 
-It takes the maximum over every group of every feature at once, which we have not tested. Adding a feature that is related to failures could only raise the estimate.
+It takes the maximum over every group of every feature at once, tested in `experiments/several_features.py`.
 
 ## Change log
 Any change made after seeing results goes here, with its date and reason.
@@ -174,6 +174,19 @@ Gossamer's session figures are not used. Its average of 2.25 attempts per sessio
 - Several mixes fit equally well, so we fit three. **"A bit of each" is the main one**, because it needs no extreme setting. The other two show how much the choice matters.
 - `experiments/refit.py` then reruns the main results on all three: true ratios from 0% to 25% for every grouping, the shuffle check, and 1 million accounts.
 - H1's rule is unchanged: it fails if account groups report under 1% with no attack. All three results are reported whatever they show.
+
+## Herley 2023 with several features, rules written 28 December 2026 before any run
+
+Section 6 says the paper's estimate equals HS19's when both use the same groups. Its one difference is taking the best-looking group of *any* feature. This tests that.
+
+- **Main version:** browser versions and IP ranges together, each range its own group with no ranking, since the paper suggests both features. We also run each alone, and with HS19's account groups added, which is our idea and not the paper's.
+- **Which groups count:** the same traffic rule as HS19 (interval within 10% of the failure rate). The paper gives none. 25% is also run.
+- **Sites:** simulator B refitted to 33%, main version, 300,000 accounts, 20 sites. With no attack we add the other two fits, a case where password-manager users share office networks, and 1 million accounts (10 sites).
+- **Attackers:** one that leaves some browsers and ranges clean, and one that copies real users in both.
+- **Known beforehand:** adding a feature can only raise the estimate or leave it alone. So with no attack several features cannot beat one, and the open question is by how much they are worse.
+- **The paper's claim:** the estimate is a lower bound if real failures are unrelated to the features. In the simulator they are related through the device, and through offices in that one case. We call the claim broken in practice if the main version reports 1% or more with no attack, the same line as H1.
+- **What could count in its favour:** a smaller average error than HS19 with browsers, devices apart, at 1%, 5% or 25%.
+- **Not tested:** its ranking of single requests, or handling devices apart, which this paper does not suggest.
 
 ## Stage 3 rules, written 26 December 2026 before any scoring
 
